@@ -259,7 +259,7 @@
       ++ lib.optionals (!config.targets.genericLinux.enable) [
         nvtopPackages.full # btop for gpu; genericLinux hosts set their own variant per-host
       ]
-      ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.isx86_64) [ ]
+      ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [ ]
       ++ [
         exercism
         presenterm
@@ -362,13 +362,13 @@
           wl-screenrec
           wl-clipboard
         ]
-        ++ lib.optionals stdenv.isx86_64 [
+        ++ lib.optionals stdenv.hostPlatform.isx86_64 [
           # x86_64-linux only — these pull fltk-1.3.11 via gmsh, which currently
           # fails to build on aarch64-linux in this nixpkgs revision.
           # Drop gate once aarch64 fltk works.
           freecad
         ]
-        ++ lib.optionals stdenv.isx86_64 [
+        ++ lib.optionals stdenv.hostPlatform.isx86_64 [
           blink
           impala # wifi mgmt tui
           gparted
