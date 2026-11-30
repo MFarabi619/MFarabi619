@@ -58,7 +58,7 @@
       ]
       ++ [
         virt-viewer
-        # virt-manager # FIXME: builder failed with exit code 1... If @flags includes VIR_DOMAIN_CHECKPOINT_CREATE_QUIESCE ...
+        virt-manager
       ]
       ++ [
         llvm
@@ -153,7 +153,7 @@
         # radicle-explorer
       ]
       ++ [
-        grafana
+        # grafana # FIXME: no darwin cache, nx socket path too long under /nix/var/nix/builds, hit on Nov 30, 2026 4:17pm
         grafanactl
         mcp-grafana
       ]
@@ -247,7 +247,7 @@
         # termscp
         tcpdump
         cointop # crypto price feed
-        # caligula # disk imaging # FIXME: broken on nix-darwin as of Jul 14th, 12:33 pm
+        caligula # disk imaging
         wiki-tui
         keymapviz # visualize keyboard layout in ascii
         bandwhich
@@ -257,7 +257,7 @@
         # codeberg-cli
       ]
       ++ lib.optionals (!config.targets.genericLinux.enable) [
-        nvtopPackages.full # btop for gpu; genericLinux hosts set their own variant per-host
+        nvtop # btop for gpu; genericLinux hosts set their own variant per-host
       ]
       ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [ ]
       ++ [
@@ -305,7 +305,7 @@
       ++ lib.optionals stdenv.hostPlatform.isDarwin [
         utm # virtual machines on macos
         ttyd # ttyd -aWB -t fontSize=16 -t fontFamily="'JetBrainsMono Nerd Font'" -t enableSixel=true -t enableZmodem=true -t enableTrzsz=true zsh
-        # quickemu # broken as of Sun May 10 18:29:41 EDT 2026. error: Cannot build '/nix/store/3swsq60jxg8qdrpv7kjm19xah38r64d4-samba-4.23.5.drv'.
+        quickemu
         rsync
         binsider
         jetbrains.idea
