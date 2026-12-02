@@ -1,5 +1,5 @@
 [workspace]
-requires-pixi = ">=0.72.1"
+requires-pixi = ">=0.85.0"
 
 channels = [
     "https://prefix.dev/robostack-lyrical",
@@ -7,9 +7,9 @@ channels = [
 ]
 
 platforms = [
-    { platform = "linux-64", glibc = "2.34" },
-    { platform = "osx-arm64", macos = "14.0" },
-    { platform = "linux-aarch64", glibc = "2.36" },
+    { subdir = "linux-64", glibc = "2.34" },
+    { subdir = "osx-arm64", macos = "14.0" },
+    { subdir = "linux-aarch64", glibc = "2.36" },
 ]
 
 [activation]
