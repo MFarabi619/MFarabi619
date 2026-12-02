@@ -15,6 +15,7 @@
 
 
 import os
+import re
 import xml.etree.ElementTree as ElementTree
 
 import pytest
@@ -24,6 +25,7 @@ from robot_machines.machine import load_machine, machine_names
 ROBOT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 URDF_DECIMALS = 4
 PLACEMENT_TOLERANCE_METERS = 10.0 ** -URDF_DECIMALS
+SENSOR_LINK_PATTERN = re.compile(r'(camera_\d+|imu_\d+|gps)_link')
 
 
 def generated_machine_names():
@@ -72,3 +74,45 @@ def test_camera_joint_matches_the_configured_placement(machine_name):
                     configured, abs=PLACEMENT_TOLERANCE_METERS), (
                         f'{machine_name}/{urdf_filename} {link} disagrees with robot.yaml'
                         ' — rerun the assembly generator')
+
+
+def configured_gps_and_imu_by_link(machine_name):
+    sensors = load_machine(machine_name).sensors
+    return ({f'imu_{index}_link': imu for index, imu in enumerate(sensors.imu)}
+            | {'gps_link': gps for gps in sensors.gps})
+
+
+def sensor_links(urdf_path):
+    link_names = (link.get('name', '') for link in ElementTree.parse(urdf_path).getroot().iter('link'))
+    return {name for name in link_names if SENSOR_LINK_PATTERN.fullmatch(name)}
+
+
+@pytest.mark.parametrize('machine_name', generated_machine_names())
+def test_sensor_links_match_the_configured_sensors(machine_name):
+    listed_cameras = load_machine(machine_name).sensors.camera
+    required_sensor_links = set(configured_gps_and_imu_by_link(machine_name)) | {
+        f'camera_{index}_link' for index, camera in enumerate(listed_cameras)
+        if camera.launch_enabled and camera.urdf_enabled}
+    allowed_sensor_links = set(configured_gps_and_imu_by_link(machine_name)) | {
+        f'camera_{index}_link' for index, _ in enumerate(listed_cameras)}
+    for urdf_filename in ('robot.urdf', 'robot.sim.urdf'):
+        generated_sensor_links = sensor_links(
+            os.path.join(ROBOT_ROOT, 'mech', 'urdf', machine_name, urdf_filename))
+        assert required_sensor_links <= generated_sensor_links, (
+            f'{machine_name}/{urdf_filename} is missing sensor links from robot.yaml'
+            ' — rerun the assembly generator')
+        assert generated_sensor_links <= allowed_sensor_links, (
+            f'{machine_name}/{urdf_filename} has sensor links robot.yaml no longer lists'
+            ' — rerun the assembly generator')
+
+
+@pytest.mark.parametrize('machine_name', generated_machine_names())
+def test_gps_and_imu_joints_match_the_configured_placement(machine_name):
+    for urdf_filename in ('robot.urdf', 'robot.sim.urdf'):
+        origins = joint_origins(
+            os.path.join(ROBOT_ROOT, 'mech', 'urdf', machine_name, urdf_filename))
+        for link, sensor in configured_gps_and_imu_by_link(machine_name).items():
+            assert origins.get(link) == pytest.approx(
+                sensor.xyz, abs=PLACEMENT_TOLERANCE_METERS), (
+                    f'{machine_name}/{urdf_filename} {link} disagrees with robot.yaml'
+                    ' — rerun the assembly generator')

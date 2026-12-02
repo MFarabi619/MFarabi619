@@ -730,8 +730,8 @@
       "package": "robot_state_publisher",
       "params": {
         "robot_description": {
-          "bytes": 9670,
-          "xml_sha256": "fb4d59fac44104268d57dcccfc217a1c70e9c23628e9b18da3747788a9e33dba"
+          "bytes": 9257,
+          "xml_sha256": "2613197011018fbb7982b9445ca0cb5bd665019b60f4116598f57311093ffbd5"
         }
       },
       "remaps": {
