@@ -3,9 +3,6 @@ system:
   namespace: jiro
   mavlink_system_id: 2
   hosts:
-    # - hostname: rpi5-16
-    #   ip: 0.0.0.0
-    #   board: rpi_5
     - hostname: jetson-orin-nx
       ip: 10.0.0.57
       board: jetson_orin_nx

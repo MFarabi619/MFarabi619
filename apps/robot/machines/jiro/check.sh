@@ -1,6 +1,5 @@
 #!/bin/sh
 
-# ssh -q rpi5-16.local '
 ssh -q jetson-orin-nx.local '
 [ "$(nmcli -g connection.autoconnect-priority connection show openws-hotspot 2>/dev/null)" = 100 ] || echo "networkmanager: openws-hotspot autoconnect-priority is not 100 (field hotspot must beat openws)"
 [ "$(nmcli -g connection.autoconnect-priority connection show openws 2>/dev/null)" = 50 ] || echo "networkmanager: openws autoconnect-priority is not 50"

@@ -40,6 +40,7 @@ CASES = {
     'robot/taro-rc-pulse': LaunchCase(
         ROBOT_LAUNCH_PATH, 'robot', {'robot': 'taro', 'drivetrain_model': 'rc_pulse'}),
     'robot/jiro': LaunchCase(ROBOT_LAUNCH_PATH, 'robot', {'robot': 'jiro'}),
+    'robot/jiro-2': LaunchCase(ROBOT_LAUNCH_PATH, 'robot', {'robot': 'jiro-2'}),
     'robot/kinova-link-6': LaunchCase(ROBOT_LAUNCH_PATH, 'robot', {'robot': 'kinova-link-6'}),
     'robot/beagleyai': LaunchCase(ROBOT_LAUNCH_PATH, 'robot', {'robot': 'beagleyai'}),
     'robot/pocketbeagle-2': LaunchCase(ROBOT_LAUNCH_PATH, 'robot', {'robot': 'pocketbeagle-2'}),

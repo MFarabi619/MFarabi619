@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<?xml-model href="https://raw.githubusercontent.com/ros/urdfdom/master/xsd/urdf.xsd" ?>
+<robot name="robot">
+
+  <link name="base_link"/>
+
+  <link name="base_footprint">
+  </link>
+
+  <link name="chassis">
+    <inertial>
+      <origin xyz="0.2023 0 0.0936" rpy="0 0 0"/>
+      <mass value="10"/>
+      <inertia ixx="0.0963" ixy="0" ixz="0" iyy="0.2643" iyz="0" izz="0.3180"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.1383 0 0.0976" rpy="0 0 1.5708"/>
+      <geometry><mesh filename="package://robot_description/meshes/jiro-2/chassis.dae"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.2023 0 0.0936" rpy="0 0 0"/>
+      <geometry><box size="0.5380 0.2960 0.1610"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="chassis_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_footprint"/>
+    <origin xyz="0 0 -0.1175" rpy="0 0 0"/>
+  </joint>
+
+  <link name="rear_left_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1"/>
+      <inertia ixx="0.003815" ixy="0" ixz="0" iyy="0.006903" iyz="0" izz="0.003815"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.1383 -0.2234 0.0976" rpy="0 0 1.5708"/>
+      <geometry><mesh filename="package://robot_description/meshes/jiro-2/wheel.dae"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.1175" length="0.066"/></geometry>
+    </collision>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="chassis"/>
+    <child link="rear_left_wheel_link"/>
+    <origin xyz="0 0.2234 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="rear_right_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1"/>
+      <inertia ixx="0.003815" ixy="0" ixz="0" iyy="0.006903" iyz="0" izz="0.003815"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.1383 0.2234 0.0976" rpy="0 0 -1.5708"/>
+      <geometry><mesh filename="package://robot_description/meshes/jiro-2/wheel.dae"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.1175" length="0.066"/></geometry>
+    </collision>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="chassis"/>
+    <child link="rear_right_wheel_link"/>
+    <origin xyz="0 -0.2234 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="camera_0_link"/>
+  <joint name="camera_0_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_0_link"/>
+    <origin xyz="0.4563 0.0000 0.0440" rpy="0 0 0"/>
+  </joint>
+
+  <link name="camera_0_color_optical_frame"/>
+  <joint name="camera_0_color_optical_frame_joint" type="fixed">
+    <parent link="camera_0_link"/>
+    <child link="camera_0_color_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+  <ros2_control name="DiffDriveHardware" type="system">
+    <hardware>
+      <plugin>robot_drivers/DiffDriveHardware</plugin>
+    </hardware>
+    <joint name="rear_left_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="rear_right_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+</robot>

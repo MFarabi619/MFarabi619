@@ -1,0 +1,707 @@
+{
+  "environment": {
+    "PYTEST_CURRENT_TEST": "boot/test/test_launch_snapshot.py::test_launch_starts_the_same_nodes_as_the_snapshot[robot/jiro-2] (call)",
+    "ZED_SDK_ROOT": {
+      "bytes": 17,
+      "xml_sha256": "cd286e60d342c8f3faddc6a7379fcd6326cbdfcb6e16055a9e2af03498c91bcb"
+    },
+    "ZENOH_CONFIG_OVERRIDE": "mode=\"client\""
+  },
+  "events": [
+    {
+      "env": {
+        "ZENOH_CONFIG_OVERRIDE": "mode=\"router\""
+      },
+      "executable": "rmw_zenohd",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "zenoh_router",
+      "namespace": "/",
+      "package": "rmw_zenoh_cpp",
+      "raw": true,
+      "respawn_delay": 2.0,
+      "ros_waittime": null
+    },
+    {
+      "group": "jiro_2",
+      "kind": "group",
+      "namespace": "/jiro_2",
+      "use_sim_time": null
+    },
+    {
+      "anonymous": false,
+      "executable": "robot_state_publisher",
+      "kind": "node",
+      "name": "robot_state_publisher",
+      "namespace": "/jiro_2",
+      "package": "robot_state_publisher",
+      "params": {
+        "robot_description": "mech/urdf/jiro-2/robot.urdf"
+      },
+      "remaps": {
+        "/tf": "tf",
+        "/tf_static": "tf_static"
+      },
+      "xacro_args": null
+    },
+    {
+      "arguments": {
+        "gpio_chip": 0,
+        "left_dir_line": 16,
+        "left_forward_level": true,
+        "left_pwm_channel": 0,
+        "left_pwm_chip": 0,
+        "max_wheel_speed": 19.48936170212766,
+        "min_duty_fraction": 0.0,
+        "pwm_frequency_hz": 20000.0,
+        "right_dir_line": 26,
+        "right_forward_level": false,
+        "right_pwm_channel": 1,
+        "right_pwm_chip": 0
+      },
+      "kind": "include",
+      "launchfile": "pwm_dir_motor_driver.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_drivers",
+      "subdir": null
+    },
+    {
+      "executable": "pwm_dir_motor_driver",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": null,
+      "namespace": "/jiro_2",
+      "package": "robot_drivers",
+      "params": {
+        "gpio_chip": 0,
+        "left_dir_line": 16,
+        "left_forward_level": true,
+        "left_pwm_channel": 0,
+        "left_pwm_chip": 0,
+        "max_wheel_speed": 19.48936170212766,
+        "min_duty_fraction": 0.0,
+        "pwm_frequency_hz": 20000.0,
+        "right_dir_line": 26,
+        "right_forward_level": false,
+        "right_pwm_channel": 1,
+        "right_pwm_chip": 0
+      },
+      "remaps": {
+        "/diagnostics": "diagnostics"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "arguments": {
+        "cmd_vel_timeout_seconds": 0.5,
+        "max_angular_acceleration_radians_per_second_squared": 10.0,
+        "max_angular_jerk_radians_per_second_cubed": 70.0,
+        "max_angular_velocity_radians_per_second": 3.0,
+        "max_linear_acceleration_meters_per_second_squared": 8.0,
+        "max_linear_jerk_meters_per_second_cubed": 60.0,
+        "max_linear_velocity_meters_per_second": 2.29,
+        "odometry_source": "wheels",
+        "wheel_radius": 0.1175,
+        "wheel_separation": 0.4468,
+        "wheel_separation_multiplier": 1.0
+      },
+      "kind": "include",
+      "launchfile": "controller_manager.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_boot",
+      "subdir": null
+    },
+    {
+      "executable": "ros2_control_node",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "controller_manager",
+      "namespace": "/jiro_2",
+      "on_exit": "<callable spawn_controllers>",
+      "package": "controller_manager",
+      "param_files": [
+        "control/config/control.yaml",
+        {
+          "tempfile": {
+            "/**/diff_drive_controller": {
+              "ros__parameters": {
+                "angular.z.max_acceleration": 10.0,
+                "angular.z.max_jerk": 70.0,
+                "angular.z.max_velocity": 3.0,
+                "cmd_vel_timeout": 0.5,
+                "enable_odom_tf": true,
+                "linear.x.max_acceleration": 8.0,
+                "linear.x.max_jerk": 60.0,
+                "linear.x.max_velocity": 2.29,
+                "wheel_radius": 0.1175,
+                "wheel_separation": 0.4468,
+                "wheel_separation_multiplier": 1.0
+              }
+            }
+          }
+        }
+      ],
+      "remap_qualifier": "controller_manager",
+      "remaps": {
+        "/diagnostics": "diagnostics",
+        "~/robot_description": "robot_description"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "cmd_args": [
+        "joint_state_broadcaster",
+        "diff_drive_controller",
+        "--param-file",
+        "control/config/control.yaml",
+        "--param-file",
+        {
+          "tempfile": {
+            "/**/diff_drive_controller": {
+              "ros__parameters": {
+                "angular.z.max_acceleration": 10.0,
+                "angular.z.max_jerk": 70.0,
+                "angular.z.max_velocity": 3.0,
+                "cmd_vel_timeout": 0.5,
+                "enable_odom_tf": true,
+                "linear.x.max_acceleration": 8.0,
+                "linear.x.max_jerk": 60.0,
+                "linear.x.max_velocity": 2.29,
+                "wheel_radius": 0.1175,
+                "wheel_separation": 0.4468,
+                "wheel_separation_multiplier": 1.0
+              }
+            }
+          }
+        },
+        "--controller-manager-timeout",
+        "60",
+        "--controller-ros-args",
+        "-r ~/cmd_vel:=platform/cmd_vel -r /tf:=tf -r /tf_static:=tf_static"
+      ],
+      "executable": "spawner",
+      "kind": "node",
+      "name": "controller_spawner",
+      "namespace": "/jiro_2",
+      "package": "controller_manager"
+    },
+    {
+      "arguments": {
+        "overrides_file": {
+          "tempfile": {
+            "/**/person_detector": {
+              "ros__parameters": {
+                "max_detections_per_second": 30.0,
+                "model_path": "ssd_mobilenet_v1_12_int8.onnx"
+              }
+            },
+            "/**/person_follow": {
+              "ros__parameters": {
+                "distance_deadband_meters": 0.25,
+                "distance_gain": 2.0,
+                "max_angular_speed_radians_per_second": 5.0,
+                "max_backward_speed_meters_per_second": 1.5,
+                "max_forward_speed_meters_per_second": 2.0,
+                "steer_gain": 2.0
+              }
+            },
+            "/**/rc_receiver_teleop": {
+              "ros__parameters": {
+                "scale_angular": {
+                  "yaw": 3.0
+                },
+                "scale_linear": {
+                  "x": 2.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "kind": "include",
+      "launchfile": "rc_receiver_usb_joystick.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_drivers",
+      "subdir": null
+    },
+    {
+      "executable": "joy_node",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "rc_receiver_usb_joystick",
+      "namespace": "/jiro_2",
+      "package": "joy",
+      "param_files": [
+        "boot/config/rc_receiver_usb_joystick_teleop.yaml",
+        {
+          "tempfile": {
+            "/**/person_detector": {
+              "ros__parameters": {
+                "max_detections_per_second": 30.0,
+                "model_path": "ssd_mobilenet_v1_12_int8.onnx"
+              }
+            },
+            "/**/person_follow": {
+              "ros__parameters": {
+                "distance_deadband_meters": 0.25,
+                "distance_gain": 2.0,
+                "max_angular_speed_radians_per_second": 5.0,
+                "max_backward_speed_meters_per_second": 1.5,
+                "max_forward_speed_meters_per_second": 2.0,
+                "steer_gain": 2.0
+              }
+            },
+            "/**/rc_receiver_teleop": {
+              "ros__parameters": {
+                "scale_angular": {
+                  "yaw": 3.0
+                },
+                "scale_linear": {
+                  "x": 2.0
+                }
+              }
+            }
+          }
+        }
+      ],
+      "params": {
+        "device_name": "RC Receiver Joystick"
+      },
+      "remaps": {
+        "joy": "joy_teleop/joy"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "executable": "teleop_node",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "rc_receiver_teleop",
+      "namespace": "/jiro_2",
+      "package": "teleop_twist_joy",
+      "param_files": [
+        "boot/config/rc_receiver_usb_joystick_teleop.yaml",
+        {
+          "tempfile": {
+            "/**/person_detector": {
+              "ros__parameters": {
+                "max_detections_per_second": 30.0,
+                "model_path": "ssd_mobilenet_v1_12_int8.onnx"
+              }
+            },
+            "/**/person_follow": {
+              "ros__parameters": {
+                "distance_deadband_meters": 0.25,
+                "distance_gain": 2.0,
+                "max_angular_speed_radians_per_second": 5.0,
+                "max_backward_speed_meters_per_second": 1.5,
+                "max_forward_speed_meters_per_second": 2.0,
+                "steer_gain": 2.0
+              }
+            },
+            "/**/rc_receiver_teleop": {
+              "ros__parameters": {
+                "scale_angular": {
+                  "yaw": 3.0
+                },
+                "scale_linear": {
+                  "x": 2.0
+                }
+              }
+            }
+          }
+        }
+      ],
+      "remaps": {
+        "cmd_vel": "joy_teleop/cmd_vel",
+        "joy": "joy_teleop/joy"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "arguments": {
+        "cmd_vel_out": "platform/cmd_vel"
+      },
+      "kind": "include",
+      "launchfile": "twist_mux.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_boot",
+      "subdir": null
+    },
+    {
+      "executable": "twist_mux",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "twist_mux",
+      "namespace": "/jiro_2",
+      "package": "twist_mux",
+      "param_files": [
+        "control/config/twist_mux.yaml"
+      ],
+      "remaps": {
+        "/diagnostics": "diagnostics",
+        "cmd_vel_out": "platform/cmd_vel"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "arguments": {},
+      "kind": "include",
+      "launchfile": "foxglove_bridge.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_boot",
+      "subdir": null
+    },
+    {
+      "executable": "foxglove_bridge",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "foxglove_bridge",
+      "namespace": "/jiro_2",
+      "package": "foxglove_bridge",
+      "param_files": [
+        "boot/config/foxglove_bridge.yaml"
+      ],
+      "respawn_delay": 2.0
+    },
+    {
+      "arguments": {},
+      "kind": "include",
+      "launchfile": "diagnostics.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_boot",
+      "subdir": null
+    },
+    {
+      "executable": "aggregator_node",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "diagnostic_aggregator",
+      "namespace": "/jiro_2",
+      "package": "diagnostic_aggregator",
+      "param_files": [
+        "boot/config/diagnostic_aggregator.yaml"
+      ],
+      "remaps": {
+        "/diagnostics": "diagnostics",
+        "/diagnostics_agg": "diagnostics_agg",
+        "/diagnostics_toplevel_state": "diagnostics_toplevel_state"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "executable": "cpu_monitor.py",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "cpu_monitor",
+      "namespace": "/jiro_2",
+      "package": "diagnostic_common_diagnostics",
+      "remaps": {
+        "/diagnostics": "diagnostics"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "executable": "ram_monitor.py",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "ram_monitor",
+      "namespace": "/jiro_2",
+      "package": "diagnostic_common_diagnostics",
+      "remaps": {
+        "/diagnostics": "diagnostics"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "executable": "hd_monitor.py",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "hd_monitor",
+      "namespace": "/jiro_2",
+      "package": "diagnostic_common_diagnostics",
+      "remaps": {
+        "/diagnostics": "diagnostics"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "arguments": {
+        "camera": "camera_0",
+        "color_frames_per_second": 30,
+        "color_height_pixels": 480,
+        "color_width_pixels": 640,
+        "depth_decimation": 2,
+        "depth_frames_per_second": 15,
+        "depth_height_pixels": 480,
+        "depth_width_pixels": 848,
+        "enable_depth": true,
+        "point_cloud_enabled": true
+      },
+      "kind": "include",
+      "launchfile": "orbbec_gemini_335l.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_drivers",
+      "subdir": null
+    },
+    {
+      "group": "sensors/camera_0",
+      "kind": "group",
+      "namespace": "/jiro_2/sensors/camera_0",
+      "use_sim_time": null
+    },
+    {
+      "executable": "orbbec_gemini_335l",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "orbbec_gemini_335l",
+      "namespace": "/jiro_2/sensors/camera_0",
+      "package": "robot_drivers",
+      "params": {
+        "color_frames_per_second": 30,
+        "color_height_pixels": 480,
+        "color_width_pixels": 640,
+        "depth_decimation": 2,
+        "depth_frames_per_second": 15,
+        "depth_height_pixels": 480,
+        "depth_width_pixels": 848,
+        "enable_depth": true,
+        "jpeg_quality": 80
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "executable": "point_cloud_xyz_node",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "depth_to_point_cloud",
+      "namespace": "/jiro_2/sensors/camera_0",
+      "package": "depth_image_proc",
+      "remaps": {
+        "camera_info": "depth/camera_info",
+        "image_rect": "depth/image_raw",
+        "points": "depth/points"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "arguments": {
+        "camera": "camera_0",
+        "scan_time": 0.06666666666666667
+      },
+      "kind": "include",
+      "launchfile": "point_cloud_to_laserscan.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_boot",
+      "subdir": null
+    },
+    {
+      "executable": "pointcloud_to_laserscan_node",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "camera_0_point_cloud_to_laserscan",
+      "namespace": "/jiro_2",
+      "package": "pointcloud_to_laserscan",
+      "params": {
+        "max_height": 2.0,
+        "min_height": 0.15,
+        "range_max": 8.0,
+        "range_min": 0.25,
+        "scan_time": 0.06666666666666667,
+        "target_frame": "base_footprint"
+      },
+      "remaps": {
+        "/tf": "tf",
+        "/tf_static": "tf_static",
+        "cloud_in": "sensors/camera_0/depth/points",
+        "scan": "sensors/camera_0/scan"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "arguments": {
+        "camera": "camera_0"
+      },
+      "kind": "include",
+      "launchfile": "collision_overlay.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_perception",
+      "subdir": null
+    },
+    {
+      "executable": "collision_overlay",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "collision_overlay",
+      "namespace": "/jiro_2",
+      "package": "robot_perception",
+      "params": {
+        "camera_info_topic": "sensors/camera_0/color/camera_info",
+        "overlay_topic": "perception/collision/overlay",
+        "point_cloud_topic": "sensors/camera_0/depth/points"
+      },
+      "remaps": {
+        "/tf": "tf",
+        "/tf_static": "tf_static"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "arguments": {
+        "camera": "camera_0",
+        "follow_button_enabled": true,
+        "has_on_camera_detector": false,
+        "image_topic": "",
+        "overrides_file": {
+          "tempfile": {
+            "/**/person_detector": {
+              "ros__parameters": {
+                "max_detections_per_second": 30.0,
+                "model_path": "ssd_mobilenet_v1_12_int8.onnx"
+              }
+            },
+            "/**/person_follow": {
+              "ros__parameters": {
+                "distance_deadband_meters": 0.25,
+                "distance_gain": 2.0,
+                "max_angular_speed_radians_per_second": 5.0,
+                "max_backward_speed_meters_per_second": 1.5,
+                "max_forward_speed_meters_per_second": 2.0,
+                "steer_gain": 2.0
+              }
+            },
+            "/**/rc_receiver_teleop": {
+              "ros__parameters": {
+                "scale_angular": {
+                  "yaw": 3.0
+                },
+                "scale_linear": {
+                  "x": 2.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "kind": "include",
+      "launchfile": "follow.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_navigation",
+      "subdir": null
+    },
+    {
+      "executable": "person_detector",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "person_detector",
+      "namespace": "/jiro_2",
+      "package": "robot_perception",
+      "param_files": [
+        "navigation/config/follow.yaml",
+        {
+          "tempfile": {
+            "/**/person_detector": {
+              "ros__parameters": {
+                "max_detections_per_second": 30.0,
+                "model_path": "ssd_mobilenet_v1_12_int8.onnx"
+              }
+            },
+            "/**/person_follow": {
+              "ros__parameters": {
+                "distance_deadband_meters": 0.25,
+                "distance_gain": 2.0,
+                "max_angular_speed_radians_per_second": 5.0,
+                "max_backward_speed_meters_per_second": 1.5,
+                "max_forward_speed_meters_per_second": 2.0,
+                "steer_gain": 2.0
+              }
+            },
+            "/**/rc_receiver_teleop": {
+              "ros__parameters": {
+                "scale_angular": {
+                  "yaw": 3.0
+                },
+                "scale_linear": {
+                  "x": 2.0
+                }
+              }
+            }
+          }
+        }
+      ],
+      "params": {
+        "class_label": "person",
+        "depth_camera_info_topic": "sensors/camera_0/depth/camera_info",
+        "depth_topic": "sensors/camera_0/depth/image_raw",
+        "image_topic": "sensors/camera_0/color/image_raw",
+        "start_enabled": true
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "executable": "follow",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "person_follow",
+      "namespace": "/jiro_2",
+      "package": "robot_navigation",
+      "param_files": [
+        "navigation/config/follow.yaml",
+        {
+          "tempfile": {
+            "/**/person_detector": {
+              "ros__parameters": {
+                "max_detections_per_second": 30.0,
+                "model_path": "ssd_mobilenet_v1_12_int8.onnx"
+              }
+            },
+            "/**/person_follow": {
+              "ros__parameters": {
+                "distance_deadband_meters": 0.25,
+                "distance_gain": 2.0,
+                "max_angular_speed_radians_per_second": 5.0,
+                "max_backward_speed_meters_per_second": 1.5,
+                "max_forward_speed_meters_per_second": 2.0,
+                "steer_gain": 2.0
+              }
+            },
+            "/**/rc_receiver_teleop": {
+              "ros__parameters": {
+                "scale_angular": {
+                  "yaw": 3.0
+                },
+                "scale_linear": {
+                  "x": 2.0
+                }
+              }
+            }
+          }
+        }
+      ],
+      "params": {
+        "start_enabled": false
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "executable": "follow_button",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "person_follow_button",
+      "namespace": "/jiro_2",
+      "package": "robot_navigation",
+      "params": {
+        "follow_node": "person_follow"
+      },
+      "respawn_delay": 2.0
+    }
+  ],
+  "launch": {
+    "arguments": {
+      "robot": "jiro-2"
+    },
+    "file": "boot/launch/robot.launch.py",
+    "function": "robot",
+    "launch_this": {}
+  }
+}
