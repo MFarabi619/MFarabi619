@@ -54,7 +54,7 @@ def spawn_robot(bl, machine, world, pose):
         anonymous=False,
         remaps=TF_REMAPS,
     )
-    spawn_model(machine.name, f'/{machine.name}/robot_description', 'topic',
+    spawn_model(machine.namespace, f'/{machine.namespace}/robot_description', 'topic',
                 spawn_args=get_gazebo_axes_args(**pose))
 
     spawner = None

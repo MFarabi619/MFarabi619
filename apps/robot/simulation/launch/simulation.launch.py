@@ -72,7 +72,7 @@ def write_simulation_overrides_file(machine):
 def robot_stack(bl, machine, world, pose, target):
     camera = machine.sensors.camera[0]
     overrides_file = write_simulation_overrides_file(machine)
-    with bl.group(machine.name):
+    with bl.group(machine.namespace):
         spawn_robot(bl, machine, world, pose)
         include('robot_boot', 'twist_mux.launch.py')
         if machine.has_usb_joystick_rc_receiver:
@@ -169,7 +169,7 @@ def simulation(world: str = 'farm', robots: str = 'taro,jiro', headless: bool = 
         GROUND_STATION_LISTEN_URL if len(machines) == 1 else GROUND_STATION_LOCAL_URL)
     for machine in machines:
         if laserscan_enabled or runs_gps_navigation(machine):
-            with bl.group(machine.name):
+            with bl.group(machine.namespace):
                 spawn_depth_laserscans(machine)
                 if runs_gps_navigation(machine):
                     gps_navigation_stack(machine, ground_station_url)

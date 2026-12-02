@@ -68,7 +68,7 @@ def camera_info_bridge(camera_info_topic, camera_name, stream):
 
 def spawn_simulation_bridges(bl, machine, world):
     cameras, imu_count, gps_names = simulation_sensors(machine)
-    topic = partial(sensor_topic, resolve_world_name(bl, world), machine.name, LUMPED_SENSOR_LINK)
+    topic = partial(sensor_topic, resolve_world_name(bl, world), machine.namespace, LUMPED_SENSOR_LINK)
 
     bridges = []
 
