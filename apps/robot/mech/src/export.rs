@@ -42,6 +42,21 @@ pub const STEP_MESHES: &[StepMesh] = &[
         step_filename: "jiro_2_wheel_assembly.step",
         mesh_filename: "wheel.dae",
     },
+    StepMesh {
+        robot_name: "jiro-2",
+        step_filename: "tsuru_mount.step",
+        mesh_filename: "tsuru_mount.dae",
+    },
+    StepMesh {
+        robot_name: "jiro-2",
+        step_filename: "tsuru_boom.step",
+        mesh_filename: "tsuru_boom.dae",
+    },
+    StepMesh {
+        robot_name: "jiro-2",
+        step_filename: "tsuru_gripper.step",
+        mesh_filename: "tsuru_gripper.dae",
+    },
 ];
 
 pub fn write_step_collada(step_filename: &str, collada_path: &Path) -> Result<(), Box<dyn Error>> {
