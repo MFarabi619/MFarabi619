@@ -21,60 +21,18 @@
 # THE SOFTWARE.
 
 
-import os
-import time
-
 import gpiod
 from gpiod.line import Direction, Value
 import rclpy
 from rclpy.duration import Duration
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
-
 from robot_platform_msgs.msg import Drive, Feedback
+from sysfs_pwm import NANOSECONDS_PER_SECOND, PwmChannel
 
 
-PWM_EXPORT_MAX_ATTEMPTS = 500
-PWM_EXPORT_RETRY_DELAY_SECONDS = 0.01
-NANOSECONDS_PER_SECOND = 1_000_000_000
 FEEDBACK_RATE_HZ = 50.0
 COMMAND_TIMEOUT_SECONDS = 0.5
-
-
-def write_sysfs(path, value):
-    with open(path, 'w') as file:
-        file.write(value)
-
-
-class PwmChannel:
-    def __init__(self, chip, channel, period_nanoseconds):
-        self.period_nanoseconds = period_nanoseconds
-        self.channel_directory = f'/sys/class/pwm/pwmchip{chip}/pwm{channel}'
-        duty_path = f'{self.channel_directory}/duty_cycle'
-        if not os.access(self.channel_directory, os.F_OK):
-            write_sysfs(f'/sys/class/pwm/pwmchip{chip}/export', str(channel))
-        for _ in range(PWM_EXPORT_MAX_ATTEMPTS):
-            if os.access(duty_path, os.W_OK):
-                break
-            time.sleep(PWM_EXPORT_RETRY_DELAY_SECONDS)
-        write_sysfs(duty_path, '0')
-        write_sysfs(f'{self.channel_directory}/period', str(period_nanoseconds))
-        write_sysfs(f'{self.channel_directory}/enable', '1')
-        self.duty_file = open(duty_path, 'w')
-        self.last_duty_nanoseconds = 0
-
-    def write_duty_nanoseconds(self, duty_nanoseconds):
-        if duty_nanoseconds == self.last_duty_nanoseconds:
-            return
-        self.duty_file.seek(0)
-        self.duty_file.write(str(duty_nanoseconds))
-        self.duty_file.flush()
-        self.last_duty_nanoseconds = duty_nanoseconds
-
-    def close(self):
-        self.write_duty_nanoseconds(0)
-        write_sysfs(f'{self.channel_directory}/enable', '0')
-        self.duty_file.close()
 
 
 class WheelDriver:
