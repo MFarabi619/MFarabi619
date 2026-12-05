@@ -52,6 +52,11 @@ def analog_throttle_wheel_module():
     return load_module('analog_throttle_wheel')
 
 
+@pytest.fixture(scope='session')
+def servo_calibration_module():
+    return load_module('servo_calibration')
+
+
 @pytest.fixture
 def reverse_beeper_node(reverse_beeper_module):
     node = reverse_beeper_module.ReverseBeeper()
