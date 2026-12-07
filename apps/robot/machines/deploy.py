@@ -54,8 +54,10 @@ COMPILE_JOBS_PER_WORKER = 3
 PWM_OVERLAY = 'dtoverlay=pwm-2chan,pin=12,func=4,pin2=13,func2=4'
 FIRMWARE_CONFIG_PATH = '/boot/firmware/config.txt'
 
+JETSON_BOARDS = ('jetson_orin_nano', 'jetson_orin_nx')
 USB_AUTOSUSPEND_OFF = 'usbcore.autosuspend=-1'
 EXTLINUX_CONFIG_PATH = '/boot/extlinux/extlinux.conf'
+HEADER_OVERLAY_BOOT_ENTRY = 'JetsonIO'
 
 SSH_CONNECTION_FAILED_EXIT_CODE = 255
 
@@ -225,11 +227,84 @@ def provision(mdns_hostname, machine):
             f' || echo "{PWM_OVERLAY}" | sudo tee -a {FIRMWARE_CONFIG_PATH} >/dev/null')
         ssh(mdns_hostname, 'command -v uhubctl >/dev/null'
             ' || sudo apt-get install -y uhubctl')
-    if machine.board in ('jetson_orin_nano', 'jetson_orin_nx'):
-        ssh(mdns_hostname, shell_chain([
-            'sudo', 'sed', '-i',
-            f'/^[[:space:]]*APPEND /{{/{USB_AUTOSUSPEND_OFF}/!s/$/ {USB_AUTOSUSPEND_OFF}/;}}',
-            EXTLINUX_CONFIG_PATH]))
+    if machine.board in JETSON_BOARDS:
+        disable_usb_autosuspend(mdns_hostname)
+        overlay_source = header_overlay_source(machine)
+        if overlay_source:
+            install_header_overlay(mdns_hostname, machine, overlay_source)
+
+
+def disable_usb_autosuspend(mdns_hostname):
+    quoted_extlinux_config_path = shlex.quote(EXTLINUX_CONFIG_PATH)
+    append_autosuspend_command = shlex.join([
+        'sudo', 'sed', '-i',
+        f'/^[[:space:]]*APPEND /{{/{USB_AUTOSUSPEND_OFF}/!s/$/ {USB_AUTOSUSPEND_OFF}/;}}',
+        EXTLINUX_CONFIG_PATH])
+    # Rewriting extlinux.conf on every deploy would make the reboot check always fire.
+    ssh(mdns_hostname,
+        f'if grep "^[[:space:]]*APPEND " {quoted_extlinux_config_path}'
+        f' | grep -qv -- {USB_AUTOSUSPEND_OFF}; then {append_autosuspend_command}; fi')
+
+
+def header_overlay_source(machine):
+    sources = sorted((MACHINES_DIRECTORY / machine.name).glob('*.dtso'))
+    if len(sources) > 1:
+        sys.exit(f'{machine.name} has more than one header overlay: '
+                 + ', '.join(source.name for source in sources))
+    return next(iter(sources), None)
+
+
+def installed_header_overlay_path(overlay_source):
+    return f'/boot/{overlay_source.stem}.dtbo'
+
+
+def install_header_overlay(mdns_hostname, machine, overlay_source):
+    mirrored_overlay_source = f'{MIRROR_ROBOT_ROOT}/machines/{machine.name}/{overlay_source.name}'
+    compiled_overlay_path = f'/tmp/{overlay_source.stem}.dtbo'
+    installed_overlay_path = installed_header_overlay_path(overlay_source)
+    quoted_extlinux_config_path = shlex.quote(EXTLINUX_CONFIG_PATH)
+    ssh(mdns_hostname, '\n'.join([
+        'set -e',
+        shlex.join(['dtc', '-@', '-q', '-I', 'dts', '-O', 'dtb', '-o', compiled_overlay_path,
+                    mirrored_overlay_source]),
+        shlex.join(['sudo', 'install', '-C', '-m', '644',
+                    compiled_overlay_path, installed_overlay_path]),
+        f'grep -qx "LABEL {HEADER_OVERLAY_BOOT_ENTRY}" {quoted_extlinux_config_path} || exit 0',
+        f'grep -qx "DEFAULT {HEADER_OVERLAY_BOOT_ENTRY}" {quoted_extlinux_config_path}'
+        f' || sudo sed -i "s/^DEFAULT .*/DEFAULT {HEADER_OVERLAY_BOOT_ENTRY}/"'
+        f' {quoted_extlinux_config_path}',
+        f'grep -qx "[[:space:]]*OVERLAYS {installed_overlay_path}" {quoted_extlinux_config_path}'
+        f' || sudo sed -i "s|^\\([[:space:]]*\\)OVERLAYS .*|\\1OVERLAYS {installed_overlay_path}|"'
+        f' {quoted_extlinux_config_path}',
+    ]))
+
+
+def header_overlay_findings(mdns_hostname, overlay_source):
+    installed_overlay_path = installed_header_overlay_path(overlay_source)
+    quoted_extlinux_config_path = shlex.quote(EXTLINUX_CONFIG_PATH)
+    completed = subprocess.run(['ssh', '-q', mdns_hostname, '\n'.join([
+        f'grep -qx "LABEL {HEADER_OVERLAY_BOOT_ENTRY}" {quoted_extlinux_config_path}'
+        f' || echo "boot: no {HEADER_OVERLAY_BOOT_ENTRY} entry in extlinux.conf"',
+        f'grep -qx "DEFAULT {HEADER_OVERLAY_BOOT_ENTRY}" {quoted_extlinux_config_path}'
+        f' || echo "boot: {HEADER_OVERLAY_BOOT_ENTRY} is not the default entry"',
+        f'grep -qx "[[:space:]]*OVERLAYS {installed_overlay_path}" {quoted_extlinux_config_path}'
+        f' || echo "boot: {HEADER_OVERLAY_BOOT_ENTRY} does not load {installed_overlay_path}"',
+        f'[ "$(stat -c %Y {shlex.quote(installed_overlay_path)} {quoted_extlinux_config_path}'
+        ' | sort -n | tail -n 1)" -lt "$(awk \'/^btime/ {print $2}\' /proc/stat)" ]'
+        f' || echo "boot: reboot to load {installed_overlay_path}"',
+    ])], capture_output=True, text=True)
+    return completed.stdout.splitlines()
+
+
+def verify_header_overlay(mdns_hostname, machine):
+    if machine.board not in JETSON_BOARDS:
+        return
+    overlay_source = header_overlay_source(machine)
+    if not overlay_source:
+        return
+    findings = header_overlay_findings(mdns_hostname, overlay_source)
+    if findings:
+        sys.exit(f'{machine.name} header overlay check failed:\n' + '\n'.join(findings))
 
 
 def install_units(mdns_hostname, machine):
@@ -338,6 +413,8 @@ def main():
         mirror(mdns_hostname, machine)
         print('provisioning')
         provision(mdns_hostname, machine)
+        print('verifying header overlay')
+        verify_header_overlay(mdns_hostname, machine)
         print('checking robot is idle')
         verify_robot_is_idle(mdns_hostname)
         print('installing environment')

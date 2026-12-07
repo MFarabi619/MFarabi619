@@ -1,0 +1,110 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	overlay-name = "HDR40 PWM";
+	jetson-header-name = "Jetson 40pin Header";
+	compatible = "nvidia,p3768-0000+p3767-0000", "nvidia,p3768-0000+p3767-0001",
+		"nvidia,p3768-0000+p3767-0003", "nvidia,p3768-0000+p3767-0004",
+		"nvidia,p3768-0000+p3767-0005", "nvidia,p3768-0000+p3767-0000-super",
+		"nvidia,p3768-0000+p3767-0001-super", "nvidia,p3768-0000+p3767-0003-super",
+		"nvidia,p3768-0000+p3767-0004-super", "nvidia,p3768-0000+p3767-0005-super",
+		"nvidia,p3509-0000+p3767-0000", "nvidia,p3509-0000+p3767-0001",
+		"nvidia,p3509-0000+p3767-0003", "nvidia,p3509-0000+p3767-0004",
+		"nvidia,p3509-0000+p3767-0005";
+
+	fragment@0 {
+		target = <&pinmux>;
+
+		__overlay__ {
+			pinctrl-names = "default";
+			pinctrl-0 = <&jetson_io_pinmux>;
+
+			jetson_io_pinmux: exp-header-pinmux {
+				hdr40-pin11 {
+					nvidia,gpio-mode = <0x0>;
+					nvidia,pins = "uart1_rts_pr4";
+					nvidia,function = "uarta";
+					nvidia,tristate = <0x0>;
+					nvidia,enable-input = <0x1>;
+				};
+
+				hdr40-pin13 {
+					nvidia,gpio-mode = <0x0>;
+					nvidia,pins = "spi3_sck_py0";
+					nvidia,function = "spi3";
+					nvidia,tristate = <0x0>;
+					nvidia,enable-input = <0x1>;
+				};
+
+				hdr40-pin16 {
+					nvidia,gpio-mode = <0x0>;
+					nvidia,pins = "spi3_cs1_py4";
+					nvidia,function = "spi3";
+					nvidia,tristate = <0x0>;
+					nvidia,enable-input = <0x1>;
+				};
+
+				hdr40-pin18 {
+					nvidia,gpio-mode = <0x0>;
+					nvidia,pins = "spi3_cs0_py3";
+					nvidia,function = "spi3";
+					nvidia,tristate = <0x0>;
+					nvidia,enable-input = <0x1>;
+				};
+
+				hdr40-pin22 {
+					nvidia,gpio-mode = <0x0>;
+					nvidia,pins = "spi3_miso_py1";
+					nvidia,function = "spi3";
+					nvidia,tristate = <0x0>;
+					nvidia,enable-input = <0x1>;
+				};
+
+				hdr40-pin32 {
+					nvidia,gpio-mode = <0x1>;
+					nvidia,pins = "soc_gpio19_pg6";
+					nvidia,function = "gp";
+					nvidia,tristate = <0x0>;
+					nvidia,enable-input = <0x0>;
+				};
+
+				hdr40-pin33 {
+					nvidia,gpio-mode = <0x1>;
+					nvidia,pins = "soc_gpio21_ph0";
+					nvidia,function = "gp";
+					nvidia,tristate = <0x0>;
+					nvidia,enable-input = <0x0>;
+				};
+
+				hdr40-pin36 {
+					nvidia,gpio-mode = <0x0>;
+					nvidia,pins = "uart1_cts_pr5";
+					nvidia,function = "uarta";
+					nvidia,tristate = <0x0>;
+					nvidia,enable-input = <0x1>;
+				};
+
+				hdr40-pin37 {
+					nvidia,gpio-mode = <0x0>;
+					nvidia,pins = "spi3_mosi_py2";
+					nvidia,function = "spi3";
+					nvidia,tristate = <0x0>;
+					nvidia,enable-input = <0x1>;
+				};
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <&pinmux_aon>;
+
+		__overlay__ {
+			pinctrl-names = "default";
+			pinctrl-0 = <&jetson_io_pinmux_aon>;
+
+			jetson_io_pinmux_aon: exp-header-pinmux {
+			};
+		};
+	};
+};
