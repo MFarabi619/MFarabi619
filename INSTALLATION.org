@@ -765,3 +765,29 @@ tmux split-window -v 'amtm'
 tmux select-layout tiled
 tmux attach -t monitor
 #+end_src
+
+** Yocto on Ubuntu 26.04
+
+#+begin_src sh
+sudo apt update && sudo apt upgrade -y
+sudo apt-get install build-essential chrpath cpio debianutils diffstat file gawk gcc git iputils-ping libacl1 libcrypt-dev locales python3 python3-git python3-jinja2 python3-pexpect python3-pip python3-subunit socat texinfo unzip wget xz-utils zstd
+
+mkdir yocto
+cd yocto
+nix shell nixpkgs#bitbake-setup
+bitbake-setup init
+cd bitbake-builds
+source poky-master/build/init-build-env
+
+bitbake-config-build list-fragments
+bitbake-config-build enable-fragment core/yocto/root-login-with-empty-password
+bitbake-config-build enable-fragment core/yocto/sstate-mirror-cdn
+
+cd poky-master
+bitbake-setup install-buildtools
+source buildtools/environment-setup-aarch64-pokysdk-linux
+
+echo 'kernel.apparmor_restrict_unprivileged_userns=0' | sudo tee /etc/sysctl.d/60-apparmor-namespace.conf
+bitbake core-image-sato
+runqemu nographic snapshot
+#+end_src
