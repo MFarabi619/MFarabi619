@@ -126,6 +126,7 @@ adafruit-circuitpython-bno08x = "*"
 adafruit-circuitpython-mcp4725 = "*"
 
 [target.osx-arm64.pypi-dependencies]
+pyinfra-testing = ">=0.2.1"
 mujoco = "*"
 trimesh = "*"
 obj2mjcf = "*"
@@ -133,6 +134,8 @@ pycollada = "*"
 odrive = ">=0.6.11"
 
 [target.osx-arm64.dependencies]
+pyinfra = ">=3.11.3"
+dtc = ">=1.7.2"
 lap = "*"
 glfw = "*"
 onnx = "*"
