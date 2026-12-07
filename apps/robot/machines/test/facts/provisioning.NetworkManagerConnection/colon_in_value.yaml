@@ -1,0 +1,8 @@
+arg:
+  - openws
+  - [802-11-wireless.ssid]
+command: nmcli -t -f 802-11-wireless.ssid connection show openws || true
+output:
+  - "802-11-wireless.ssid:lab:2"
+fact:
+  802-11-wireless.ssid: "lab:2"

@@ -183,10 +183,15 @@ test = { cmd = "pytest -c pytest.ini {{ suites }}", args = [
     { arg = "suites", default = "boot/test drivers/test machines/test navigation/test perception/test simulation/test" },
 ], env = { PYTEST_DISABLE_PLUGIN_AUTOLOAD = "1" } }
 
-deploy = { cmd = "python machines/deploy.py {{ robot }}", args = [
+deploy = { cmd = "python -m machines.deploy {{ robot }}", args = [
     { arg = "robot", default = "taro" },
 ], depends-on = [
     "build",
+] }
+
+provision = { cmd = "pyinfra --diff --limit {{ robot }} {{ options }} machines/inventory.py machines.provisioning.robot_system", args = [
+    "robot",
+    { arg = "options", default = "" },
 ] }
 
 robot = { cmd = """
@@ -212,7 +217,7 @@ generate-robot-schema = { cmd = "python machines/src/schema.py", depends-on = [
     "build",
 ] }
 
-robot-health = { cmd = "python e2e/robot_health.py --robot {{ robot }}", args = [
+robot-health = { cmd = "python -m machines.health {{ robot }}", args = [
     { arg = "robot", default = "taro" },
 ] }
 

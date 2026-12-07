@@ -1,0 +1,10 @@
+kwargs:
+  profile: openws
+  settings:
+    connection.autoconnect-priority: "50"
+facts:
+  server.Which:
+    command=nmcli: null
+exception:
+  name: OperationError
+  message: "networkmanager: nmcli not installed"

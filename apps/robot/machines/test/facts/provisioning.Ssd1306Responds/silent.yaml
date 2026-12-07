@@ -1,0 +1,3 @@
+arg: [1, 60]
+output: ['no']
+fact: false

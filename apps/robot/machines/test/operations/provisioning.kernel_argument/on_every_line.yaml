@@ -1,0 +1,9 @@
+kwargs:
+  argument: usbcore.autosuspend=-1
+facts:
+  files.FindInFile:
+    "extended_regex=False, interpolate_variables=False, path=/boot/extlinux/extlinux.conf, pattern=^[[:space:]]*APPEND ":
+      - "\tAPPEND ${cbootargs} root=PARTUUID=0 rw usbcore.autosuspend=-1"
+      - "\tAPPEND ${cbootargs} root=PARTUUID=0 rw  usbcore.autosuspend=-1 quiet"
+commands: []
+noop_description: usbcore.autosuspend=-1 already on every APPEND line

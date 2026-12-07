@@ -394,6 +394,10 @@ class Machine(StrictRecord):
         return self.host.hostname
 
     @property
+    def mdns_hostname(self):
+        return f'{self.hostname}.local'
+
+    @property
     def board(self):
         return self.host.board
 

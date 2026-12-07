@@ -37,27 +37,29 @@ def import_source_package(name, directory):
 import_source_package(
     'robot_machines', os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
 
-PASS_COLOR = '#b8bb26'
-FAIL_COLOR = '#fb4934'
-SKIP_COLOR = '#fabd2f'
+# pyinfra runs from apps/robot, so provisioning is imported as machines.provisioning.
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 
 
 def pytest_terminal_summary(terminalreporter, exitstatus, config):
-    suites = {}
+    suite_tallies = {}
     for outcome in ('passed', 'failed', 'skipped'):
         for report in terminalreporter.stats.get(outcome, []):
             if outcome != 'skipped' and report.when != 'call':
                 continue
             suite = report.nodeid.split('::')[0].split('/')[-1]
-            entry = suites.setdefault(
+            suite_tally = suite_tallies.setdefault(
                 suite, {'passed': 0, 'failed': 0, 'skipped': 0, 'duration': 0.0})
-            entry[outcome] += 1
-            entry['duration'] += getattr(report, 'duration', 0.0)
-    if not suites:
+            suite_tally[outcome] += 1
+            suite_tally['duration'] += getattr(report, 'duration', 0.0)
+    if not suite_tallies:
         return
 
-    console = Console()
-    table = Table(title='robot tests', box=ROUNDED, title_style='bold')
+    from machines.terminal_theme import TERMINAL_THEME
+
+    console = Console(theme=TERMINAL_THEME)
+    table = Table(
+        title='robot tests', box=ROUNDED, border_style='border', title_justify='left')
     table.add_column('suite')
     table.add_column('pass', justify='right')
     table.add_column('fail', justify='right')
@@ -66,24 +68,24 @@ def pytest_terminal_summary(terminalreporter, exitstatus, config):
     table.add_column('', justify='center')
 
     total = {'passed': 0, 'failed': 0, 'skipped': 0}
-    for suite in sorted(suites):
-        entry = suites[suite]
+    for suite in sorted(suite_tallies):
+        suite_tally = suite_tallies[suite]
         for outcome in total:
-            total[outcome] += entry[outcome]
-        mark = Text('✓', style=PASS_COLOR) if entry['failed'] == 0 else Text(
-            '✗', style=FAIL_COLOR)
+            total[outcome] += suite_tally[outcome]
+        mark = Text('✓', style='pass') if suite_tally['failed'] == 0 else Text(
+            '✗', style='fail')
         table.add_row(
             suite,
-            Text(str(entry['passed']), style=PASS_COLOR),
-            Text(str(entry['failed']), style=FAIL_COLOR if entry['failed'] else 'dim'),
-            Text(str(entry['skipped']), style=SKIP_COLOR if entry['skipped'] else 'dim'),
-            f"{entry['duration'] * 1000:.0f} ms",
+            Text(str(suite_tally['passed']), style='pass'),
+            Text(str(suite_tally['failed']), style='fail' if suite_tally['failed'] else 'dim'),
+            Text(str(suite_tally['skipped']), style='skip' if suite_tally['skipped'] else 'dim'),
+            f"{suite_tally['duration'] * 1000:.0f} ms",
             mark)
     console.print(table)
 
     banner = Text.assemble(
-        ('✓ ', PASS_COLOR), (f"{total['passed']} passed", 'default'),
-        ('   ✗ ', FAIL_COLOR), (f"{total['failed']} failed", 'default'),
-        ('   • ', SKIP_COLOR), (f"{total['skipped']} skipped", 'default'))
+        ('✓ ', 'pass'), f"{total['passed']} passed",
+        ('   ✗ ', 'fail'), f"{total['failed']} failed",
+        ('   • ', 'skip'), f"{total['skipped']} skipped")
     console.print(Panel(
-        banner, border_style=PASS_COLOR if total['failed'] == 0 else FAIL_COLOR))
+        banner, border_style='pass' if total['failed'] == 0 else 'fail'))

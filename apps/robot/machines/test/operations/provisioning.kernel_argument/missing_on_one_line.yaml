@@ -1,0 +1,10 @@
+kwargs:
+  argument: usbcore.autosuspend=-1
+facts:
+  files.FindInFile:
+    "extended_regex=False, interpolate_variables=False, path=/boot/extlinux/extlinux.conf, pattern=^[[:space:]]*APPEND ":
+      - "\tAPPEND ${cbootargs} root=PARTUUID=0 rw usbcore.autosuspend=-1"
+      - "\tAPPEND ${cbootargs} root=PARTUUID=0 rw"
+commands:
+  - |-
+    sed -i '/^[[:space:]]*APPEND /{/[[:space:]]usbcore\.autosuspend=-1\([[:space:]]\|$\)/!s/$/ usbcore.autosuspend=-1/;}' /boot/extlinux/extlinux.conf

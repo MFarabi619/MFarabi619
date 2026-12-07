@@ -1,0 +1,12 @@
+arg:
+  - openws
+  - [connection.autoconnect-priority, connection.autoconnect-retries, 802-11-wireless.powersave]
+command: nmcli -t -f connection.autoconnect-priority,connection.autoconnect-retries,802-11-wireless.powersave connection show openws || true
+output:
+  - connection.autoconnect-priority:50
+  - connection.autoconnect-retries:0
+  - 802-11-wireless.powersave:disable
+fact:
+  connection.autoconnect-priority: "50"
+  connection.autoconnect-retries: "0"
+  802-11-wireless.powersave: disable

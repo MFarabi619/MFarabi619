@@ -1,0 +1,9 @@
+command: 'for device in /sys/bus/usb/devices/*/; do [ -f "$device/idVendor" ] && echo "$(cat "$device/idVendor"):$(cat "$device/idProduct") $(cat "$device/speed")"; done; true'
+output:
+  - 1d6b:0002 480
+  - 2bc5:0804 5000
+  - 03e7:2485 1.5
+fact:
+  1d6b:0002: 480
+  2bc5:0804: 5000
+  03e7:2485: 1

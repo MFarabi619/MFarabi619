@@ -1,0 +1,16 @@
+kwargs:
+  profile: openws
+  settings:
+    connection.autoconnect-priority: "50"
+    connection.autoconnect-retries: "0"
+    802-11-wireless.powersave: disable
+facts:
+  server.Which:
+    command=nmcli: /usr/bin/nmcli
+  provisioning.NetworkManagerConnection:
+    "profile=openws, settings=('connection.autoconnect-priority', 'connection.autoconnect-retries', '802-11-wireless.powersave')":
+      connection.autoconnect-priority: "0"
+      connection.autoconnect-retries: "0"
+      802-11-wireless.powersave: disable
+commands:
+  - nmcli connection modify openws connection.autoconnect-priority 50
