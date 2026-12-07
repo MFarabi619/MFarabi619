@@ -8,7 +8,7 @@
 (set-default-coding-systems 'utf-8)
 (set-frame-parameter nil 'undecorated t)
 (add-to-list 'default-frame-alist '(undecorated . t))
-(add-to-list 'auto-mode-alist '("\\.overlay\\'" . devicetree-ts-mode))
+(add-to-list 'auto-mode-alist '("\\.\\(dtsi?\\|dtso\\|overlay\\)\\'" . devicetree-ts-mode))
 (setopt doom-theme 'doom-gruvbox
   ;; doom-theme 'catppuccin
   fancy-splash-image "~/MFarabi619/assets/apollyon-emacs.png"
@@ -140,6 +140,19 @@
 (after!       lsp-clangd    (setopt lsp-clients-clangd-args '("-j=3" "--clang-tidy" "--background-index" "--header-insertion=never" "--completion-style=detailed" "--header-insertion-decorators=0")) (set-lsp-priority! 'clangd 2) )
 (after!       treemacs      (setopt treemacs-width 40 treemacs-peek-mode t treemacs-follow-mode t treemacs-git-mode t treemacs-position 'right lsp-treemacs-theme "Default" treemacs-git-commit-diff-mode t treemacs-nerd-icons-icon-size 2.0 treemacs-display-in-side-window t lsp-treemacs-symbols-position-params '((side . right) (slot . 2) (window-width . 100))))
 (after!       compile-multi (setopt compile-multi-default-directory (lambda () (ignore-errors (projectile-project-root))) compile-multi-annotate-string-cmds nil))
+;; FIXME: devicetree-ts-mode 0.3 queries `labeled_item', dropped by tree-sitter-devicetree 0.13.0 on Feb 23, 2025; upstream mode unmaintained since Jan 17, 2024
+(after!       devicetree-ts-mode
+  (setq devicetree-ts-mode--font-lock-settings
+        (mapcar (lambda (rule)
+                  (if (eq (nth 2 rule) 'label)
+                      (car (treesit-font-lock-rules
+                            :language 'devicetree
+                            :feature 'label
+                            '((node label: (identifier) @font-lock-constant-face)
+                              (property label: (identifier) @font-lock-constant-face)
+                              (memory_reservation label: (identifier) @font-lock-constant-face))))
+                    rule))
+                devicetree-ts-mode--font-lock-settings)))
 (after!       gnus          (setopt gnus-secondary-select-methods nil mm-text-html-renderer 'shr mm-inline-large-images t mm-discouraged-alternatives '("text/plain" "text/richtext") shr-use-colors nil shr-max-width 100 shr-max-image-proportion 0.6 shr-use-fonts nil gnus-select-method '(nnmaildir "local" (directory "~/Maildir/personal"))))
 (after!       rustic-mode   (setopt lsp-rust-features "all" lsp-rust-unstable-features t lsp-rust-analyzer-implicit-drops t lsp-rust-analyzer-lens-references-adt-enable t lsp-rust-analyzer-lens-references-trait-enable t lsp-rust-analyzer-lens-references-method-enable t lsp-rust-analyzer-lens-references-enum-variant-enable t lsp-rust-analyzer-display-lifetime-elision-hints-enable t lsp-rust-analyzer-display-lifetime-elision-hints-use-parameter-names t))
 (after!       which-key     (add-to-list 'which-key-replacement-alist '(("" . "\\`+?evil[-:]?\\(?:a-\\)?\\(.*\\)") . (nil . "◂\\1"))) (add-to-list 'which-key-replacement-alist '(("\\`g s" . "\\`evilem--?motion-\\(.*\\)") . (nil . "◃\\1"))))
