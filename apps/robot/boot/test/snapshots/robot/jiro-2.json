@@ -36,7 +36,9 @@
       "namespace": "/jiro_2",
       "package": "robot_state_publisher",
       "params": {
-        "robot_description": "mech/urdf/jiro-2/robot.urdf"
+        "robot_description": {
+          "tempfile": "<?xml version=\"1.0\" ?> <robot name=\"robot\"> <link name=\"base_link\"/> <link name=\"base_footprint\"> </link> <link name=\"chassis\"> <inertial> <origin rpy=\"0 0 0\" xyz=\"0.2023 0 0.0936\"/> <mass value=\"10\"/> <inertia ixx=\"0.0963\" ixy=\"0\" ixz=\"0\" iyy=\"0.2643\" iyz=\"0\" izz=\"0.3180\"/> </inertial> <visual> <origin rpy=\"0 0 1.5708\" xyz=\"0.1383 0 0.0976\"/> <geometry> <mesh filename=\"package://robot_description/meshes/jiro-2/chassis.dae\"/> </geometry> </visual> <collision> <origin rpy=\"0 0 0\" xyz=\"0.2023 0 0.0936\"/> <geometry> <box size=\"0.5380 0.2960 0.1610\"/> </geometry> </collision> </link> <joint name=\"chassis_joint\" type=\"fixed\"> <parent link=\"base_link\"/> <child link=\"chassis\"/> <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/> </joint> <joint name=\"base_footprint_joint\" type=\"fixed\"> <parent link=\"base_link\"/> <child link=\"base_footprint\"/> <origin rpy=\"0 0 0\" xyz=\"0 0 -0.1175\"/> </joint> <link name=\"rear_left_wheel_link\"> <inertial> <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/> <mass value=\"1\"/> <inertia ixx=\"0.003815\" ixy=\"0\" ixz=\"0\" iyy=\"0.006903\" iyz=\"0\" izz=\"0.003815\"/> </inertial> <visual> <origin rpy=\"0 0 1.5708\" xyz=\"0.1383 -0.2234 0.0976\"/> <geometry> <mesh filename=\"package://robot_description/meshes/jiro-2/wheel.dae\"/> </geometry> </visual> <collision> <origin rpy=\"1.5708 0 0\" xyz=\"0 0 0\"/> <geometry> <cylinder length=\"0.066\" radius=\"0.1175\"/> </geometry> </collision> </link> <joint name=\"rear_left_wheel_joint\" type=\"continuous\"> <parent link=\"chassis\"/> <child link=\"rear_left_wheel_link\"/> <origin rpy=\"0 0 0\" xyz=\"0 0.2234 0\"/> <axis xyz=\"0 1 0\"/> </joint> <link name=\"rear_right_wheel_link\"> <inertial> <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/> <mass value=\"1\"/> <inertia ixx=\"0.003815\" ixy=\"0\" ixz=\"0\" iyy=\"0.006903\" iyz=\"0\" izz=\"0.003815\"/> </inertial> <visual> <origin rpy=\"0 0 -1.5708\" xyz=\"-0.1383 0.2234 0.0976\"/> <geometry> <mesh filename=\"package://robot_description/meshes/jiro-2/wheel.dae\"/> </geometry> </visual> <collision> <origin rpy=\"1.5708 0 0\" xyz=\"0 0 0\"/> <geometry> <cylinder length=\"0.066\" radius=\"0.1175\"/> </geometry> </collision> </link> <joint name=\"rear_right_wheel_joint\" type=\"continuous\"> <parent link=\"chassis\"/> <child link=\"rear_right_wheel_link\"/> <origin rpy=\"0 0 0\" xyz=\"0 -0.2234 0\"/> <axis xyz=\"0 1 0\"/> </joint> <link name=\"camera_0_link\"/> <joint name=\"camera_0_link_joint\" type=\"fixed\"> <parent link=\"base_link\"/> <child link=\"camera_0_link\"/> <origin rpy=\"0 0 0\" xyz=\"0.4563 0.0000 0.0440\"/> </joint> <link name=\"camera_0_color_optical_frame\"/> <joint name=\"camera_0_color_optical_frame_joint\" type=\"fixed\"> <parent link=\"camera_0_link\"/> <child link=\"camera_0_color_optical_frame\"/> <origin rpy=\"-1.5708 0 -1.5708\" xyz=\"0 0 0\"/> </joint> <ros2_control name=\"DiffDriveHardware\" type=\"system\"> <hardware> <plugin>robot_drivers/DiffDriveHardware</plugin> </hardware> <joint name=\"rear_left_wheel_joint\"> <command_interface name=\"velocity\"/> <state_interface name=\"position\"/> <state_interface name=\"velocity\"/> </joint> <joint name=\"rear_right_wheel_joint\"> <command_interface name=\"velocity\"/> <state_interface name=\"position\"/> <state_interface name=\"velocity\"/> </joint> </ros2_control> <link name=\"arm_0_mount_link\"> <inertial> <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/> <mass value=\"0.5\"/> <inertia ixx=\"0.0007\" ixy=\"0\" ixz=\"0\" iyy=\"0.0007\" iyz=\"0\" izz=\"0.0007\"/> </inertial> <visual> <origin rpy=\"0 0 1.5708\" xyz=\"-0.2562 -0.0156 -0.0257\"/> <geometry> <mesh filename=\"package://robot_description/meshes/tsuru/mount.dae\"/> </geometry> </visual> </link> <joint name=\"arm_0_mount_joint\" type=\"fixed\"> <parent link=\"chassis\"/> <child link=\"arm_0_mount_link\"/> <origin rpy=\"0.0 0.0 0.0\" xyz=\"0.3945 0.0156 0.1233\"/> </joint> <link name=\"arm_0_boom_link\"> <inertial> <origin rpy=\"0 0 0\" xyz=\"0.1930 0 0.1395\"/> <mass value=\"0.5\"/> <inertia ixx=\"0.0010\" ixy=\"0\" ixz=\"0\" iyy=\"0.0096\" iyz=\"0\" izz=\"0.0096\"/> </inertial> <visual> <origin rpy=\"0 0 1.5708\" xyz=\"-0.2562 -0.0156 -0.0257\"/> <geometry> <mesh filename=\"package://robot_description/meshes/tsuru/boom.dae\"/> </geometry> </visual> </link> <joint name=\"arm_0_lift_joint\" type=\"revolute\"> <parent link=\"arm_0_mount_link\"/> <child link=\"arm_0_boom_link\"/> <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/> <axis xyz=\"0 -1 0\"/> <limit effort=\"10\" lower=\"-0.75\" upper=\"0.8\" velocity=\"1.0\"/> </joint> <link name=\"arm_0_gripper_body_link\"> <inertial> <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/> <mass value=\"0.3\"/> <inertia ixx=\"0.0011\" ixy=\"0\" ixz=\"0\" iyy=\"0.0011\" iyz=\"0\" izz=\"0.0011\"/> </inertial> <visual> <origin rpy=\"0 0 1.5708\" xyz=\"-0.8088 -0.0156 -0.3283\"/> <geometry> <mesh filename=\"package://robot_description/meshes/tsuru/gripper.dae\"/> </geometry> </visual> </link> <joint name=\"arm_0_gripper_body_joint\" type=\"fixed\"> <parent link=\"arm_0_boom_link\"/> <child link=\"arm_0_gripper_body_link\"/> <origin rpy=\"0 0 0\" xyz=\"0.5526 0 0.3026\"/> </joint> <link name=\"arm_0_gripper_gear_link\"> <inertial> <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/> <mass value=\"0.01\"/> <inertia ixx=\"0.000003\" ixy=\"0\" ixz=\"0\" iyy=\"0.000003\" iyz=\"0\" izz=\"0.000003\"/> </inertial> </link> <joint name=\"arm_0_gripper_joint\" type=\"revolute\"> <parent link=\"arm_0_gripper_body_link\"/> <child link=\"arm_0_gripper_gear_link\"/> <origin rpy=\"0 0 0\" xyz=\"-0.0233 0.0270 -0.0085\"/> <axis xyz=\"0.5150 0 -0.8572\"/> <limit effort=\"1\" lower=\"0.0\" upper=\"0.85\" velocity=\"2.0\"/> </joint> <ros2_control name=\"arm_0_tsuru\" type=\"system\"> <hardware> <plugin>topic_based_ros2_control/TopicBasedSystem</plugin> <param name=\"joint_commands_topic\">/jiro_2/manipulators/arm_0/joint_commands</param> <param name=\"joint_states_topic\">/jiro_2/manipulators/arm_0/joint_feedback</param> <param name=\"trigger_joint_command_threshold\">-1</param> </hardware> <joint name=\"arm_0_gripper_joint\"> <command_interface name=\"position\"/> <state_interface name=\"position\"> <param name=\"initial_value\">0.0</param> </state_interface> </joint> </ros2_control> </robot>"
+        }
       },
       "remaps": {
         "/tf": "tf",
@@ -93,6 +95,8 @@
     },
     {
       "arguments": {
+        "arm_controllers": "tsuru_gripper_controller",
+        "arm_parameters_files": "control/config/tsuru.yaml",
         "cmd_vel_timeout_seconds": 0.5,
         "max_angular_acceleration_radians_per_second_squared": 10.0,
         "max_angular_jerk_radians_per_second_cubed": 70.0,
@@ -152,6 +156,7 @@
       "cmd_args": [
         "joint_state_broadcaster",
         "diff_drive_controller",
+        "tsuru_gripper_controller",
         "--param-file",
         "control/config/control.yaml",
         "--param-file",
@@ -174,6 +179,8 @@
             }
           }
         },
+        "--param-file",
+        "control/config/tsuru.yaml",
         "--controller-manager-timeout",
         "60",
         "--controller-ros-args",
@@ -422,6 +429,69 @@
       "package": "diagnostic_common_diagnostics",
       "remaps": {
         "/diagnostics": "diagnostics"
+      },
+      "respawn_delay": 2.0
+    },
+    {
+      "arguments": {
+        "arm": "arm_0",
+        "gripper_closed_pulse_microseconds": 500.0,
+        "gripper_gpio_line": 18,
+        "gripper_lower_position_radians": 0.0,
+        "gripper_open_pulse_microseconds": 2500.0,
+        "gripper_pwm_channel": 2,
+        "gripper_pwm_chip": 0,
+        "gripper_pwm_pin_function": "a3",
+        "gripper_upper_position_radians": 0.85
+      },
+      "kind": "include",
+      "launchfile": "tsuru.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_manipulation",
+      "subdir": null
+    },
+    {
+      "arguments": {
+        "gpio_line": 18,
+        "joint_commands_topic": "manipulators/arm_0/joint_commands",
+        "joint_feedback_topic": "manipulators/arm_0/joint_feedback",
+        "joint_name": "arm_0_gripper_joint",
+        "lower_position_radians": 0.0,
+        "lower_pulse_microseconds": 2500.0,
+        "node_name": "arm_0_gripper_servo_driver",
+        "pwm_channel": 2,
+        "pwm_chip": 0,
+        "pwm_pin_function": "a3",
+        "upper_position_radians": 0.85,
+        "upper_pulse_microseconds": 500.0
+      },
+      "kind": "include",
+      "launchfile": "pwm_servo_driver.launch.py",
+      "namespace": "/jiro_2",
+      "package": "robot_drivers",
+      "subdir": null
+    },
+    {
+      "executable": "pwm_servo_driver",
+      "kind": "node",
+      "max_respawns": -1,
+      "name": "arm_0_gripper_servo_driver",
+      "namespace": "/jiro_2",
+      "package": "robot_drivers",
+      "params": {
+        "gpio_line": 18,
+        "joint_name": "arm_0_gripper_joint",
+        "lower_position_radians": 0.0,
+        "lower_pulse_microseconds": 2500.0,
+        "pwm_channel": 2,
+        "pwm_chip": 0,
+        "pwm_pin_function": "a3",
+        "upper_position_radians": 0.85,
+        "upper_pulse_microseconds": 500.0
+      },
+      "remaps": {
+        "joint_commands": "manipulators/arm_0/joint_commands",
+        "joint_feedback": "manipulators/arm_0/joint_feedback"
       },
       "respawn_delay": 2.0
     },

@@ -34,7 +34,10 @@
           "type": "array"
         },
         "model": {
-          "const": "kinova_link6",
+          "enum": [
+            "kinova_link6",
+            "tsuru"
+          ],
           "title": "Model",
           "type": "string"
         },
@@ -47,6 +50,17 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Gripper"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gripper_servo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GripperServo"
             },
             {
               "type": "null"
@@ -680,6 +694,39 @@
         "model"
       ],
       "title": "Gripper",
+      "type": "object"
+    },
+    "GripperServo": {
+      "additionalProperties": false,
+      "properties": {
+        "pwm_pin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Pwm Pin"
+        },
+        "open_pulse_microseconds": {
+          "exclusiveMinimum": 0,
+          "title": "Open Pulse Microseconds",
+          "type": "number"
+        },
+        "closed_pulse_microseconds": {
+          "exclusiveMinimum": 0,
+          "title": "Closed Pulse Microseconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pwm_pin",
+        "open_pulse_microseconds",
+        "closed_pulse_microseconds"
+      ],
+      "title": "GripperServo",
       "type": "object"
     },
     "Home": {

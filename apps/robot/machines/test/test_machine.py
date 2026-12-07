@@ -169,6 +169,37 @@ def test_disabled_arm_is_declared_but_not_launched(tmp_path):
     assert 'manipulation' not in machine.domains
 
 
+def test_tsuru_arm_carries_its_gripper_servo(tmp_path):
+    write_machine(tmp_path, 'carrier', (
+        'platform: {drivetrain: {model: mock}}\n'
+        'manipulators:\n'
+        '  arms:\n'
+        '    - {model: tsuru, parent: chassis, gripper_servo: {pwm_pin: 12,'
+        ' open_pulse_microseconds: 2500, closed_pulse_microseconds: 500}}\n'))
+    gripper_servo = load_machine('carrier', tmp_path).manipulators.arms[0].gripper_servo
+    assert (gripper_servo.pwm_pin, gripper_servo.open_pulse_microseconds,
+            gripper_servo.closed_pulse_microseconds) == (12, 2500, 500)
+
+
+def test_tsuru_arm_without_gripper_servo_is_rejected(tmp_path):
+    write_machine(tmp_path, 'carrier', (
+        'platform: {drivetrain: {model: mock}}\n'
+        'manipulators: {arms: [{model: tsuru}]}\n'))
+    with pytest.raises(MachineError, match='a tsuru arm needs gripper_servo'):
+        load_machine('carrier', tmp_path)
+
+
+def test_gripper_servo_on_another_arm_is_rejected(tmp_path):
+    write_machine(tmp_path, 'carrier', (
+        'platform: {drivetrain: {model: mock}}\n'
+        'manipulators:\n'
+        '  arms:\n'
+        '    - {model: kinova_link6, gripper_servo: {pwm_pin: 12,'
+        ' open_pulse_microseconds: 2500, closed_pulse_microseconds: 500}}\n'))
+    with pytest.raises(MachineError, match='only a tsuru arm takes gripper_servo'):
+        load_machine('carrier', tmp_path)
+
+
 def test_camera_queries_by_model():
     kinova = load_machine('kinova-link-6')
     assert kinova.has_stereolabs_zed

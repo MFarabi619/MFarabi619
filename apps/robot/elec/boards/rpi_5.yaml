@@ -1,5 +1,6 @@
 pins:
   11: {gpio_chip: 0, line: 17, line_name: GPIO17}
+  12: {gpio_chip: 0, line: 18, line_name: GPIO18, pwm_chip: 0, pwm_channel: 2, pwm_name: PWM0_CHAN2, pwm_pin_function: a3}
   13: {gpio_chip: 0, line: 27, line_name: GPIO27}
   18: {gpio_chip: 0, line: 24, line_name: GPIO24}
   29: {gpio_chip: 0, line: 5, line_name: GPIO5}

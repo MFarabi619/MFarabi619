@@ -11,51 +11,51 @@ use crate::{
 };
 
 pub struct StepMesh {
-    pub robot_name: &'static str,
+    pub mesh_subdirectory: &'static str,
     pub step_filename: &'static str,
     pub mesh_filename: &'static str,
 }
 
 pub const STEP_MESHES: &[StepMesh] = &[
     StepMesh {
-        robot_name: "saburo",
+        mesh_subdirectory: "saburo",
         step_filename: "saburo_chassis_assembly.step",
         mesh_filename: "chassis.dae",
     },
     StepMesh {
-        robot_name: "saburo",
+        mesh_subdirectory: "saburo",
         step_filename: "saburo_wheel_assembly.step",
         mesh_filename: "wheel.dae",
     },
     StepMesh {
-        robot_name: "saburo",
+        mesh_subdirectory: "saburo",
         step_filename: "saburo_mounting_assembly.step",
         mesh_filename: "mounting.dae",
     },
     StepMesh {
-        robot_name: "jiro-2",
+        mesh_subdirectory: "jiro-2",
         step_filename: "jiro_2_assembly.step",
         mesh_filename: "chassis.dae",
     },
     StepMesh {
-        robot_name: "jiro-2",
+        mesh_subdirectory: "jiro-2",
         step_filename: "jiro_2_wheel_assembly.step",
         mesh_filename: "wheel.dae",
     },
     StepMesh {
-        robot_name: "jiro-2",
+        mesh_subdirectory: "tsuru",
         step_filename: "tsuru_mount.step",
-        mesh_filename: "tsuru_mount.dae",
+        mesh_filename: "mount.dae",
     },
     StepMesh {
-        robot_name: "jiro-2",
+        mesh_subdirectory: "tsuru",
         step_filename: "tsuru_boom.step",
-        mesh_filename: "tsuru_boom.dae",
+        mesh_filename: "boom.dae",
     },
     StepMesh {
-        robot_name: "jiro-2",
+        mesh_subdirectory: "tsuru",
         step_filename: "tsuru_gripper.step",
-        mesh_filename: "tsuru_gripper.dae",
+        mesh_filename: "gripper.dae",
     },
 ];
 

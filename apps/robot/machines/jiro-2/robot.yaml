@@ -27,6 +27,16 @@ platform:
       pwm_pin: 33
       dir_pin: 37
       forward_level: false
+manipulators:
+  arms:
+    - model: tsuru
+      parent: chassis
+      xyz: [0.3945, 0.0156, 0.1233]
+      rpy: [0.0, 0.0, 0.0]
+      gripper_servo:
+        pwm_pin: 12
+        open_pulse_microseconds: 2500
+        closed_pulse_microseconds: 500
 sensors:
   camera:
     - model: orbbec_gemini_335l

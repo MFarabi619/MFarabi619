@@ -36,6 +36,8 @@ def controller_manager(
     max_angular_acceleration_radians_per_second_squared: float = 0.0,
     max_angular_jerk_radians_per_second_cubed: float = 0.0,
     odometry_source: str = WHEELS_ODOMETRY_SOURCE,
+    arm_controllers: str = '',
+    arm_parameters_files: str = '',
 ):
     bl = BetterLaunch()
     ensure_zenoh_router(bl)
@@ -54,6 +56,10 @@ def controller_manager(
         wheel_separation_multiplier=wheel_separation_multiplier,
         cmd_vel_timeout_seconds=cmd_vel_timeout_seconds,
         odometry_source=odometry_source)
+    arm_controller_names = [name for name in arm_controllers.split(',') if name]
+    arm_parameters_file_arguments = [
+        argument for parameters_file in arm_parameters_files.split(',') if parameters_file
+        for argument in ('--param-file', parameters_file)]
 
     def spawn_controllers():
         if bl.is_shutdown:
@@ -63,9 +69,10 @@ def controller_manager(
             executable='spawner',
             name='controller_spawner',
             cmd_args=[
-                'joint_state_broadcaster', 'diff_drive_controller',
+                'joint_state_broadcaster', 'diff_drive_controller', *arm_controller_names,
                 '--param-file', params_file,
                 '--param-file', drivetrain_parameters_file,
+                *arm_parameters_file_arguments,
                 '--controller-manager-timeout', CONTROLLER_MANAGER_TIMEOUT_SECONDS,
                 '--controller-ros-args',
                 '-r ~/cmd_vel:=platform/cmd_vel -r /tf:=tf -r /tf_static:=tf_static',

@@ -21,7 +21,7 @@ from pathlib import Path
 from ament_index_python.packages import get_package_share_path
 from resource_retriever import get_filename
 from robot_boot.arm_description import write_urdf_file_with_arms
-from robot_machines.machine import load_machine
+from robot_machines.machine import KINOVA_LINK6_MODEL, load_machine
 import trimesh
 from trimesh.visual.color import srgb_to_linear
 import yaml
@@ -53,7 +53,7 @@ def arm_joint_positions_radians(arms):
     joint_positions_degrees = yaml.safe_load(POSES_FILE.read_text())[EXPORT_POSE_NAME]
     return {
         f'{arm.name}_joint_{joint_number}': math.radians(angle_degrees)
-        for arm in arms
+        for arm in arms if arm.model == KINOVA_LINK6_MODEL
         for joint_number, angle_degrees in enumerate(joint_positions_degrees, start=1)
     }
 

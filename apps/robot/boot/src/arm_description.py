@@ -17,35 +17,56 @@
 import xml.etree.ElementTree as ElementTree
 
 from robot_boot.launch_policy import write_tempfile
+from robot_machines.machine import KINOVA_LINK6_MODEL, TSURU_MODEL
 import xacro
 
-ARM_CONTROLLERS = {'kinova_link6': ['joint_trajectory_controller']}
+ARM_CONTROLLERS = {
+    KINOVA_LINK6_MODEL: ['joint_trajectory_controller'],
+    TSURU_MODEL: ['tsuru_gripper_controller'],
+}
 GRIPPER_CONTROLLERS = {'robotiq_2f_85': ['robotiq_gripper_controller']}
 SIM_GAZEBO_BY_TARGET = {'gazebo': 'true', 'hardware': 'false'}
 
 
-def kinova_link6_xacro_fragment(arm, sim_gazebo):
+def origin_element(arm):
     xyz = ' '.join(str(value) for value in arm.xyz)
     rpy = ' '.join(str(value) for value in arm.rpy)
-    return f'''
+    return f'<origin xyz="{xyz}" rpy="{rpy}"/>'
+
+
+def kinova_link6_xacro_fragment(arm, sim_gazebo, _namespace):
+    return f"""
   <xacro:include filename="$(find link6_description)/urdf/link6_macro.xacro"/>
   <xacro:link6 parent="{arm.parent}" prefix="{arm.name}_" robot_ip="" gripper="{arm.gripper_model}"
                sim_gazebo="{sim_gazebo}">
-    <origin xyz="{xyz}" rpy="{rpy}"/>
+    {origin_element(arm)}
   </xacro:link6>
   <xacro:include filename="$(find link6_description)/urdf/link6_end_effector.xacro"/>
   <xacro:link6_end_effector prefix="{arm.name}_" gripper="{arm.gripper_model}"
-                            sim_gazebo="{sim_gazebo}"/>'''
+                            sim_gazebo="{sim_gazebo}"/>"""
 
 
-ARM_XACRO_FRAGMENTS = {'kinova_link6': kinova_link6_xacro_fragment}
+def tsuru_xacro_fragment(arm, sim_gazebo, namespace):
+    return f"""
+  <xacro:include filename="$(find robot_description)/urdf/tsuru/tsuru.urdf.xacro"/>
+  <xacro:tsuru name="{arm.name}" parent="{arm.parent}" sim_gazebo="{sim_gazebo}"
+               namespace="{namespace}">
+    {origin_element(arm)}
+  </xacro:tsuru>"""
 
 
-def write_urdf_file_with_arms(urdf_path, arms, target):
+ARM_XACRO_FRAGMENTS = {
+    KINOVA_LINK6_MODEL: kinova_link6_xacro_fragment,
+    TSURU_MODEL: tsuru_xacro_fragment,
+}
+
+
+def write_urdf_file_with_arms(urdf_path, arms, target, namespace=''):
     if not arms:
         return urdf_path
     arm_xacro_fragments = ''.join(
-        ARM_XACRO_FRAGMENTS[arm.model](arm, SIM_GAZEBO_BY_TARGET[target]) for arm in arms)
+        ARM_XACRO_FRAGMENTS[arm.model](arm, SIM_GAZEBO_BY_TARGET[target], namespace)
+        for arm in arms)
     robot_name = ElementTree.parse(urdf_path).getroot().get('name')
     wrapper_xacro = (
         f'<robot name="{robot_name}" xmlns:xacro="http://www.ros.org/wiki/xacro">\n'

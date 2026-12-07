@@ -23,7 +23,8 @@ import subprocess
 import sys
 import time
 
-from robot_machines.machine import DOMAINS, load_machine, MachineError
+from robot_machines.machine import (
+    DOMAINS, KINOVA_LINK6_MODEL, load_machine, MachineError, TSURU_MODEL)
 
 MIRROR_ROOT = '/home/mfarabi/MFarabi619'
 SYSTEMD_UNITS = ('robot.service', 'robot-zenoh-router.service', 'robot@.service')
@@ -73,10 +74,13 @@ WIFI_PROFILE_SETTINGS = {
 }
 
 FLEET_VENDOR_TREES = ['better_launch', 'audio_common', 'nmea_navsat_driver']
-ARM_VENDOR_TREES = [
-    'ros2_link6', 'cartesian_controllers', 'mujoco_ros2_control',
-    'play_motion2', 'ros2_robotiq_gripper', 'picknik_controllers', 'serial',
-    'ros2_controllers']
+ARM_VENDOR_TREES = {
+    KINOVA_LINK6_MODEL: [
+        'ros2_link6', 'cartesian_controllers', 'mujoco_ros2_control',
+        'play_motion2', 'ros2_robotiq_gripper', 'picknik_controllers', 'serial',
+        'ros2_controllers'],
+    TSURU_MODEL: [],
+}
 STEREOLABS_ZED_VENDOR_TREES = ['zed-ros2-wrapper', 'zed-ros2-interfaces']
 
 
@@ -98,8 +102,8 @@ def shell_chain(*commands):
 
 def vendor_trees(machine):
     trees = list(FLEET_VENDOR_TREES)
-    if machine.enabled_arms:
-        trees += ARM_VENDOR_TREES
+    for arm in machine.enabled_arms:
+        trees += [tree for tree in ARM_VENDOR_TREES[arm.model] if tree not in trees]
     if machine.has_stereolabs_zed:
         trees += STEREOLABS_ZED_VENDOR_TREES
     return trees

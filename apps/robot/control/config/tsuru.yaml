@@ -1,0 +1,5 @@
+/**/tsuru_gripper_controller:
+  ros__parameters:
+    type: forward_command_controller/ForwardCommandController
+    joints: [arm_0_gripper_joint]
+    interface_name: position

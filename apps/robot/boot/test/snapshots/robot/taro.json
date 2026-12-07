@@ -101,6 +101,8 @@
     },
     {
       "arguments": {
+        "arm_controllers": "",
+        "arm_parameters_files": "",
         "cmd_vel_timeout_seconds": 0.5,
         "max_angular_acceleration_radians_per_second_squared": 7.5,
         "max_linear_acceleration_meters_per_second_squared": 5.0,

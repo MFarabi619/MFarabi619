@@ -19,14 +19,17 @@ import os
 
 from better_launch import BetterLaunch, launch_this
 from better_launch.convenience import robot_state_publisher
+from robot_boot.arm_description import (
+    arm_controller_parameters_files, arm_controllers, write_urdf_file_with_arms)
 from robot_boot.launch_policy import include, TF_REMAPS, write_parameter_overrides_file
-from robot_boot.urdf import ground_offset_meters, wheel_geometry
+from robot_boot.urdf import ground_offset_meters, joint_limits_radians, wheel_geometry
 from robot_boot.zenoh_router import (
     ensure_zenoh_router, wait_for_zenoh_router, ZENOH_CLIENT_CONFIG_OVERRIDE,
     ZENOH_ROUTER_CONFIG_OVERRIDE)
 from robot_machines.machine import (
-    DOMAINS, load_machine, load_machine_for_this_host, LUXONIS_OAK_D_PRO_W_POE_MODEL,
-    LUXONIS_OAK_MODELS, STEREOLABS_ZED_MODEL, USB_JOYSTICK_INTERFACE)
+    DOMAINS, KINOVA_LINK6_MODEL, load_machine, load_machine_for_this_host,
+    LUXONIS_OAK_D_PRO_W_POE_MODEL, LUXONIS_OAK_MODELS, STEREOLABS_ZED_MODEL, TSURU_MODEL,
+    USB_JOYSTICK_INTERFACE)
 
 ZENOH_ROUTER_SERVICE_MAX_ATTEMPTS = 600
 ZENOH_ROUTER_SERVICE_RETRY_DELAY_SECONDS = 1.0
@@ -191,7 +194,7 @@ def launch_rc_receiver(machine, rc_receiver):
     )
 
 
-def launch_platform(machine, drivetrain_model, urdf_path, depth_camera):
+def launch_platform(bl, machine, drivetrain_model, urdf_path, depth_camera):
     drivetrain = machine.platform.drivetrain
     drivetrain_model = drivetrain_model or drivetrain.model
     wheel_separation, wheel_radius = wheel_geometry(urdf_path)
@@ -210,8 +213,14 @@ def launch_platform(machine, drivetrain_model, urdf_path, depth_camera):
         remaps=TF_REMAPS,
     )
     launch_motor_driver(machine, drivetrain_model, max_wheel_speed, wheel_radius)
+    arms = machine.enabled_arms
     include(
         'robot_boot', 'controller_manager.launch.py',
+        arm_controllers=','.join(
+            controller for arm in arms for controller in arm_controllers(arm)),
+        arm_parameters_files=','.join(
+            parameters_file for arm in arms
+            for parameters_file in arm_controller_parameters_files(bl, arm)),
         wheel_separation=wheel_separation,
         wheel_radius=wheel_radius,
         wheel_separation_multiplier=drivetrain.wheel_separation_multiplier,
@@ -238,16 +247,47 @@ def launch_platform(machine, drivetrain_model, urdf_path, depth_camera):
             point_cloud_topic=f'sensors/{depth_camera.name}/depth/points')
 
 
-def launch_manipulation(bl, machine, arm):
+def kinova_link6_arguments(bl, machine, arm, _urdf_path):
+    return {
+        'description_package': arm.packages.description,
+        'moveit_package': arm.packages.moveit,
+        'moveit_robot_name': arm.packages.moveit_robot_name,
+        'gripper': arm.gripper_model,
+        'moveit_enabled': machine.manipulators.moveit.enable,
+        'motions_file': bl.find('robot_machines', 'motions.yaml', subdir=machine.name),
+    }
+
+
+def tsuru_arguments(_bl, machine, arm, urdf_path):
+    gripper_servo = arm.gripper_servo
+    pins = machine.board_pins
+    pwm_chip, pwm_channel = resolve_pwm(pins, gripper_servo.pwm_pin)
+    _, gpio_line = resolve_line(pins, gripper_servo.pwm_pin)
+    lower_position_radians, upper_position_radians = joint_limits_radians(
+        urdf_path, f'{arm.name}_gripper_joint')
+    return {
+        'arm': arm.name,
+        'gripper_pwm_chip': pwm_chip,
+        'gripper_pwm_channel': pwm_channel,
+        'gripper_gpio_line': gpio_line,
+        'gripper_pwm_pin_function': pins[gripper_servo.pwm_pin].get('pwm_pin_function', ''),
+        'gripper_lower_position_radians': lower_position_radians,
+        'gripper_upper_position_radians': upper_position_radians,
+        'gripper_closed_pulse_microseconds': gripper_servo.closed_pulse_microseconds,
+        'gripper_open_pulse_microseconds': gripper_servo.open_pulse_microseconds,
+    }
+
+
+MANIPULATION_ARGUMENTS = {
+    KINOVA_LINK6_MODEL: kinova_link6_arguments,
+    TSURU_MODEL: tsuru_arguments,
+}
+
+
+def launch_manipulation(bl, machine, arm, urdf_path):
     include(
         'robot_manipulation', f'{arm.model}.launch.py',
-        description_package=arm.packages.description,
-        moveit_package=arm.packages.moveit,
-        moveit_robot_name=arm.packages.moveit_robot_name,
-        gripper=arm.gripper_model,
-        moveit_enabled=machine.manipulators.moveit.enable,
-        motions_file=bl.find('robot_machines', 'motions.yaml', subdir=machine.name),
-    )
+        **MANIPULATION_ARGUMENTS[arm.model](bl, machine, arm, urdf_path))
 
 
 def camera_height_above_ground_meters(depth_camera, urdf_path):
@@ -385,7 +425,9 @@ def robot(robot: str = '', drivetrain_model: str = '', domain: str = ''):
     depth_camera = machine.depth_camera
     bl = BetterLaunch()
     if machine.platform:
-        urdf_path = bl.find('robot_description', 'robot.urdf', subdir=f'urdf/{machine.name}')
+        urdf_path = write_urdf_file_with_arms(
+            bl.find('robot_description', 'robot.urdf', subdir=f'urdf/{machine.name}'),
+            machine.enabled_arms, 'hardware', f'/{namespace}')
     else:
         urdf_path = ''
     camera_height_meters = camera_height_above_ground_meters(depth_camera, urdf_path)
@@ -409,7 +451,7 @@ def robot(robot: str = '', drivetrain_model: str = '', domain: str = ''):
     with bl.group(namespace) if namespace else nullcontext():
         if launches('platform'):
             if machine.platform:
-                launch_platform(machine, drivetrain_model, urdf_path, depth_camera)
+                launch_platform(bl, machine, drivetrain_model, urdf_path, depth_camera)
             if machine.foxglove_enabled:
                 include('robot_boot', 'foxglove_bridge.launch.py')
             include('robot_boot', 'diagnostics.launch.py')
@@ -419,7 +461,7 @@ def robot(robot: str = '', drivetrain_model: str = '', domain: str = ''):
                     gps_topic_prefix=f'sensors/{machine.sensors.gps[0].name}')
         if launches('manipulation'):
             for arm in machine.enabled_arms:
-                launch_manipulation(bl, machine, arm)
+                launch_manipulation(bl, machine, arm, urdf_path)
         if launches('sensors'):
             launch_sensors(bl, machine)
         if launches('perception'):

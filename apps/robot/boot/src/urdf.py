@@ -30,6 +30,16 @@ def ground_offset_meters(urdf_path):
     return 0.0
 
 
+def joint_limits_radians(urdf_path, joint_name):
+    joint = ElementTree.parse(urdf_path).find(f"joint[@name='{joint_name}']")
+    if joint is None:
+        raise RuntimeError(f'{joint_name} is not in {urdf_path}')
+    limit = joint.find('limit')
+    if limit is None:
+        raise RuntimeError(f'{joint_name} has no <limit> in {urdf_path}')
+    return float(limit.get('lower', '0')), float(limit.get('upper', '0'))
+
+
 def drive_wheel_joint_names(urdf_path):
     joint_names = [joint.get('name') for joint in
                    ElementTree.parse(urdf_path).getroot().findall('ros2_control/joint')
