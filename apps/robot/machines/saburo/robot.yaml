@@ -9,13 +9,29 @@ platform:
   rc_receiver:
     interface: usb_joystick
   drivetrain:
-    model: analog_throttle
+    model: roboteq
+    serial_port: /dev/serial/by-id/usb-RoboteQ_RoboteQ_GBLG2660T_NgAgABRQMDNSNDAg_205034883330-if00
+    baud_rate: 115200
+    counts_per_revolution: 84  # 6 hall states x 14 pole pairs (controller BPOL=14)
+    # control_mode: speed
+    control_mode: open_loop
     full_scale_linear_velocity_meters_per_second: 2.0
     # Skid-steer wheels scrub sideways when spinning, so turns need more than the true track.
     wheel_separation_multiplier: 1.5
     i2c_bus: 7
     min_throttle_volts: 1.0
     max_throttle_volts: 4.0
+    roboteq:
+      max_linear_acceleration_meters_per_second_squared: 5.0
+      max_angular_acceleration_radians_per_second_squared: 7.5
+      controller_model: GBLG2660T
+      flash:
+        # MMOD: {1: 1, 2: 1}      # 1 = closed loop speed
+        MMOD: {1: 0, 2: 0}        # 0 = open loop
+        ALIM: {1: 1200, 2: 1200}  # deciamps
+        THLD: 0                   # 0 = high short circuit detection sensitivity
+        RWD: 1000                 # serial watchdog ms: motors stop after 1 s of ROS silence
+    # model: analog_throttle
     analog_throttle:
       max_linear_acceleration_meters_per_second_squared: 5.0
       max_angular_acceleration_radians_per_second_squared: 7.5
@@ -24,7 +40,7 @@ platform:
       dac_i2c_address: 0x63
       dir_pin: 7
     right:
-      is_reversed: false
+      is_reversed: true
       dac_i2c_address: 0x62
       dir_pin: 33
 manipulators:
