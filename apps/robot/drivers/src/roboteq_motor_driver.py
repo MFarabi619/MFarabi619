@@ -20,8 +20,9 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 
-# Roboteq SBLMG2360T dual brushless controller (ASCII serial over USB or RS232)
-# Datasheet and manual: assets/roboteq-sblmg2360t-gen-4-*.pdf
+# Roboteq dual brushless controllers (ASCII serial over USB or RS232):
+# SBLMG2360T, datasheet and manual: assets/roboteq-sblmg2360t-gen-4-*.pdf
+# GBLG2660T, datasheet: assets/GBLG2660Txx_datasheet.pdf
 
 
 import math
