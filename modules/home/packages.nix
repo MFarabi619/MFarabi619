@@ -229,7 +229,7 @@
         # proselint
         # markdownlint-cli
         # mdx-language-server
-        # yaml-language-server
+        yaml-language-server
         # dockerfile-language-server
         # vscode-langservers-extracted
         # ============= 🤖 ==================
