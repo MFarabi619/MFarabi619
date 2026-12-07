@@ -33,6 +33,13 @@
   <exec_depend>python3-opencv</exec_depend>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <exec_depend>better_launch</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>resource_retriever</exec_depend>
+  <exec_depend>mujoco_ros2_control</exec_depend>
+  <exec_depend>nav2_behaviors</exec_depend>
+  <exec_depend>robot_manipulation</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

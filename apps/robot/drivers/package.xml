@@ -10,30 +10,41 @@
   <buildtool_depend>ament_cmake</buildtool_depend>
   <buildtool_depend>ament_cmake_python</buildtool_depend>
 
-  <build_depend>rclcpp</build_depend>
   <exec_depend>robot_boot</exec_depend>
   <depend>hardware_interface</depend>
   <depend>pluginlib</depend>
   <depend>rclcpp_lifecycle</depend>
   <depend>realtime_tools</depend>
   <depend>diagnostic_updater</depend>
-  <build_depend>robot_platform_msgs</build_depend>
   <build_depend>depthai_vendor</build_depend>
-  <build_depend>ament_index_cpp</build_depend>
-  <build_depend>sensor_msgs</build_depend>
 
   <exec_depend>python3-yaml</exec_depend>
-  <exec_depend>std_srvs</exec_depend>
-  <exec_depend>rclcpp</exec_depend>
   <exec_depend>rclpy</exec_depend>
-  <exec_depend>robot_platform_msgs</exec_depend>
-  <exec_depend>geometry_msgs</exec_depend>
   <exec_depend>std_msgs</exec_depend>
-  <exec_depend>ament_index_cpp</exec_depend>
-  <exec_depend>sensor_msgs</exec_depend>
   <exec_depend>joy</exec_depend>
   <exec_depend>teleop_twist_joy</exec_depend>
+  <depend>rclcpp</depend>
+  <depend>robot_platform_msgs</depend>
+  <depend>ament_index_cpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>rclcpp_components</depend>
+  <depend>vision_msgs</depend>
+  <depend>foxglove_msgs</depend>
+  <depend>libopencv-dev</depend>
+  <depend>libgpiod-dev</depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-serial</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <exec_depend>audio_common_msgs</exec_depend>
+  <exec_depend>better_launch</exec_depend>
+  <exec_depend>depth_image_proc</exec_depend>
+  <exec_depend>nmea_navsat_driver</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>robot_perception</exec_depend>
 
+  <test_depend>std_srvs</test_depend>
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
   <test_depend>ament_cmake_mypy</test_depend>
