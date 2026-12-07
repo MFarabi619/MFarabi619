@@ -68,8 +68,8 @@
     },
     "map!4lcaf27": {
       "center": {
-        "lat": 45.31902890325555,
-        "lon": -75.75591981410982
+        "lat": 45.319051535470926,
+        "lon": -75.75588226318361
       },
       "customTileUrl": "",
       "disabledTopics": [],
@@ -178,12 +178,12 @@
     "3D!2g5suuk": {
       "cameraState": {
         "perspective": true,
-        "distance": 3.321667679746364,
-        "phi": 63.86757936446932,
-        "thetaOffset": 134.83031201825753,
+        "distance": 4.756537705098102,
+        "phi": 63.86757936446981,
+        "thetaOffset": 134.83031201825767,
         "targetOffset": [
-          0.5515040372420927,
-          -0.08890762246854919,
+          1.069068492792184,
+          0.14605773863302882,
           -0.029215865099203098
         ],
         "target": [
@@ -445,6 +445,18 @@
         "/saburo/sensors/camera_0/color/image_raw/compressed": {
           "visible": true,
           "cameraInfoTopic": "/saburo/sensors/camera_0/color/camera_info"
+        },
+        "/saburo/sensors/camera_0/scan": {
+          "visible": false,
+          "colorField": "intensity",
+          "colorMode": "colormap",
+          "colorMap": "turbo"
+        },
+        "/saburo/sensors/camera_0/depth/points": {
+          "visible": true,
+          "colorField": "rgb",
+          "colorMode": "rgb",
+          "colorMap": "turbo"
         }
       },
       "layers": {

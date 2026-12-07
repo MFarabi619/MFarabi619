@@ -1,0 +1,355 @@
+{
+  "configById": {
+    "Image!3mnp456": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 45,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {
+        "/taro/perception/vision/scene": {
+          "visible": false
+        }
+      },
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {
+        "imageTopic": "/jiro/sensors/camera_0/color/image_raw/compressed",
+        "annotations": {
+          "/taro/perception/vision/overlay": {
+            "visible": true
+          },
+          "/taro/perception/canopy/overlay": {
+            "visible": true
+          },
+          "/jiro/perception/vision/overlay": {
+            "visible": true
+          },
+          "/jiro/perception/line/overlay": {
+            "visible": false
+          }
+        }
+      }
+    },
+    "Image!32ebnuh": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 45,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {
+        "/taro/perception/vision/scene": {
+          "visible": false
+        }
+      },
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {
+        "imageTopic": "/jiro/sensors/camera_0/depth/image_view",
+        "annotations": {
+          "/taro/perception/vision/overlay": {
+            "visible": true
+          },
+          "/taro/perception/canopy/overlay": {
+            "visible": true
+          },
+          "/jiro/perception/vision/overlay": {
+            "visible": false
+          },
+          "/jiro/perception/line/overlay": {
+            "visible": false
+          }
+        },
+        "calibrationTopic": "/jiro/sensors/camera_0/depth/camera_info"
+      }
+    },
+    "3D!2g5suuk": {
+      "cameraState": {
+        "perspective": true,
+        "distance": 5.006881794840839,
+        "phi": 53.55467496322767,
+        "thetaOffset": 25.075393033546412,
+        "targetOffset": [
+          0.8879772092479604,
+          -0.17778755756872236,
+          -3.691185514528353e-17
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {
+        "frame:base_link": {
+          "visible": false
+        },
+        "frame:odom": {
+          "visible": false
+        },
+        "frame:rear_left_wheel_link": {
+          "visible": false
+        },
+        "frame:rear_left_motor_link": {
+          "visible": false
+        },
+        "frame:rear_right_wheel_link": {
+          "visible": false
+        },
+        "frame:rear_right_motor_link": {
+          "visible": false
+        },
+        "frame:base_footprint": {
+          "visible": false
+        },
+        "frame:front_left_caster_link": {
+          "visible": false
+        },
+        "frame:front_right_caster_link": {
+          "visible": false
+        },
+        "frame:chassis": {
+          "visible": false
+        },
+        "frame:rear_left_mount_link": {
+          "visible": false
+        },
+        "frame:rear_right_mount_link": {
+          "visible": false
+        },
+        "frame:inertial_link": {
+          "visible": false
+        },
+        "frame:camera_0_link": {
+          "visible": false
+        },
+        "frame:camera_0_color_optical_frame": {
+          "visible": false
+        },
+        "frame:camera_0_link_color_optical_frame": {
+          "visible": false
+        },
+        "frame:camera_0_left_camera_frame_optical": {
+          "visible": false
+        },
+        "frame:camera_0_camera_link": {
+          "visible": false
+        },
+        "frame:camera_0_baro_link": {
+          "visible": false
+        },
+        "frame:camera_0_camera_center": {
+          "visible": false
+        },
+        "frame:camera_0_left_camera_frame": {
+          "visible": false
+        },
+        "frame:camera_0_mag_link": {
+          "visible": false
+        },
+        "frame:camera_0_right_camera_frame": {
+          "visible": false
+        },
+        "frame:camera_0_right_camera_frame_optical": {
+          "visible": false
+        },
+        "frame:camera_0_temp_left_link": {
+          "visible": false
+        },
+        "frame:camera_0_temp_right_link": {
+          "visible": false
+        }
+      },
+      "topics": {
+        "/taro/sensors/camera_0/color/camera_info": {
+          "visible": true
+        },
+        "/taro/sensors/camera_0/color/image_raw/compressed": {
+          "visible": true,
+          "cameraInfoTopic": "/taro/sensors/camera_0/color/camera_info"
+        },
+        "/taro/perception/vision/scene": {
+          "visible": true
+        },
+        "/jiro/sensors/camera_0/color/image_raw/compressed": {
+          "visible": true,
+          "cameraInfoTopic": "/jiro/sensors/camera_0/color/camera_info"
+        },
+        "/jiro/sensors/camera_0/depth/image_raw/compressed": {
+          "visible": false
+        },
+        "/jiro/sensors/camera_0/color/camera_info": {
+          "visible": true
+        },
+        "/jiro/sensors/camera_0/depth/camera_info": {
+          "visible": false
+        },
+        "/jiro/perception/vision/scene": {
+          "visible": false
+        },
+        "/jiro/sensors/camera_0/scan": {
+          "visible": false
+        },
+        "/jiro/sensors/camera_0/depth/points": {
+          "visible": true,
+          "colorField": "rgb",
+          "colorMode": "rgb",
+          "colorMap": "turbo"
+        },
+        "/jiro/perception/vision/objects": {
+          "visible": true
+        }
+      },
+      "layers": {
+        "097e1ec8-946d-4cc6-a12b-cd417b41e767": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "URDF",
+          "instanceId": "097e1ec8-946d-4cc6-a12b-cd417b41e767",
+          "layerId": "foxglove.Urdf",
+          "sourceType": "topic",
+          "url": "",
+          "filePath": "",
+          "parameter": "",
+          "topic": "/jiro/robot_description",
+          "framePrefix": "",
+          "displayMode": "auto",
+          "fallbackColor": "#ffffff",
+          "order": 1
+        },
+        "bba5dc8a-d8bb-48ec-a0b8-07a83e585686": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "Grid",
+          "instanceId": "bba5dc8a-d8bb-48ec-a0b8-07a83e585686",
+          "layerId": "foxglove.Grid",
+          "size": 15,
+          "lineWidth": 1,
+          "color": "#248eff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "order": 2,
+          "divisions": 10
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {}
+    },
+    "foxglove-teleop-twist-keyboard.Teleop Twist!d15o77": {
+      "publishRate": 5,
+      "maxLinearSpeed": 1,
+      "maxAngularSpeed": 2,
+      "topic": "/jiro/joy_teleop/cmd_vel",
+      "messageSchema": "geometry_msgs/msg/TwistStamped"
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "first": {
+      "first": "Image!3mnp456",
+      "second": "Image!32ebnuh",
+      "direction": "row"
+    },
+    "second": {
+      "first": "3D!2g5suuk",
+      "second": "foxglove-teleop-twist-keyboard.Teleop Twist!d15o77",
+      "direction": "row",
+      "splitPercentage": 81.81461233263767
+    },
+    "direction": "column",
+    "splitPercentage": 50.26854965580244
+  }
+}
