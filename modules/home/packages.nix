@@ -25,7 +25,6 @@
         ffmpegthumbnailer
       ]
       ++ [
-        # kicad
         # fritzing # FIXME: broken, last try on Oct 25, 2026 4:01pm
         octaveFull
         openscad
@@ -329,6 +328,7 @@
           woeusb-ng # flash bootable windows iso
         ]
         ++ [
+        # kicad
           # ============= 🧑‍💻🐞✨‍ ================
           ugm # user group management
           isd # systemd units

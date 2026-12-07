@@ -91,6 +91,7 @@
     ];
 
     casks = [
+      "kicad"
       "freecad"
       "vivaldi"
       "claude-code"
