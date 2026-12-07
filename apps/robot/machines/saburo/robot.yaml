@@ -2,9 +2,9 @@
 system:
   namespace: saburo
   hosts:
-    - hostname: jetson-orin-nano
-      ip: 10.0.0.180
-      board: jetson_orin_nano
+    - hostname: jetson-orin-nx
+      ip: 10.0.0.57
+      board: jetson_orin_nx
 platform:
   rc_receiver:
     interface: usb_joystick

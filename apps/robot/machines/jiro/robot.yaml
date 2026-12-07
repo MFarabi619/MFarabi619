@@ -3,9 +3,9 @@ system:
   namespace: jiro
   mavlink_system_id: 2
   hosts:
-    - hostname: jetson-orin-nx
-      ip: 10.0.0.57
-      board: jetson_orin_nx
+    - hostname: jetson-orin-nano
+      ip: 10.0.0.180
+      board: jetson_orin_nano
 platform:
   collision_guarded: false
   odometry_source: stereolabs_zed
