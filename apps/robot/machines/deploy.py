@@ -56,6 +56,22 @@ FIRMWARE_CONFIG_PATH = '/boot/firmware/config.txt'
 USB_AUTOSUSPEND_OFF = 'usbcore.autosuspend=-1'
 EXTLINUX_CONFIG_PATH = '/boot/extlinux/extlinux.conf'
 
+SSH_CONNECTION_FAILED_EXIT_CODE = 255
+
+NETWORK_MANAGER_BOARDS = ('rpi_5', 'jetson_orin_nano', 'jetson_orin_nx')
+WIFI_PROFILE_SETTINGS = {
+    'openws-hotspot': {
+        'connection.autoconnect-priority': '100',
+        'connection.autoconnect-retries': '0',
+        '802-11-wireless.powersave': 'disable',
+    },
+    'openws': {
+        'connection.autoconnect-priority': '50',
+        'connection.autoconnect-retries': '0',
+        '802-11-wireless.powersave': 'disable',
+    },
+}
+
 FLEET_VENDOR_TREES = ['better_launch', 'audio_common', 'nmea_navsat_driver']
 ARM_VENDOR_TREES = [
     'ros2_link6', 'cartesian_controllers', 'mujoco_ros2_control',
@@ -256,15 +272,46 @@ def verify_health(robot_name):
         time.sleep(HEALTH_RETRY_DELAY_SECONDS)
 
 
-def verify_machine(robot_name):
+def wifi_profile_findings(mdns_hostname, profile, expected_settings):
+    completed = subprocess.run(
+        ['ssh', '-q', mdns_hostname, shlex.join(
+            ['nmcli', '-t', '-f', ','.join(expected_settings), 'connection', 'show', profile])],
+        capture_output=True, text=True)
+    if completed.returncode == SSH_CONNECTION_FAILED_EXIT_CODE:
+        return [f'ssh: {mdns_hostname} unreachable']
+    if completed.returncode != 0:
+        return [f'networkmanager: {profile} profile missing']
+    actual_settings = dict(
+        line.split(':', 1) for line in completed.stdout.splitlines())
+    return [
+        f'networkmanager: {profile} {setting} is {actual_settings.get(setting)}, not {expected}'
+        for setting, expected in expected_settings.items()
+        if actual_settings.get(setting) != expected]
+
+
+def network_manager_findings(mdns_hostname, machine):
+    if machine.board not in NETWORK_MANAGER_BOARDS:
+        return []
+    return [
+        finding
+        for profile, expected_settings in WIFI_PROFILE_SETTINGS.items()
+        for finding in wifi_profile_findings(mdns_hostname, profile, expected_settings)]
+
+
+def check_script_findings(robot_name):
     check_script = MACHINES_DIRECTORY / robot_name / 'check.sh'
     if not check_script.is_file():
-        return
+        return []
     completed = subprocess.run(
         ['sh', str(check_script)], capture_output=True, text=True)
-    findings = (completed.stdout + completed.stderr).strip()
+    return (completed.stdout + completed.stderr).strip().splitlines()
+
+
+def verify_machine(mdns_hostname, machine):
+    findings = (
+        network_manager_findings(mdns_hostname, machine) + check_script_findings(machine.name))
     if findings:
-        sys.exit(f'{robot_name} machine check failed:\n{findings}')
+        sys.exit(f'{machine.name} machine check failed:\n' + '\n'.join(findings))
 
 
 def main():
@@ -280,7 +327,7 @@ def main():
 
     try:
         print('verifying machine')
-        verify_machine(robot)
+        verify_machine(mdns_hostname, machine)
         print('stopping robot service')
         stop_robot_service(mdns_hostname)
         print(f'mirroring {mdns_hostname}')
