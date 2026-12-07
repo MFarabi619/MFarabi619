@@ -48,6 +48,7 @@
       "arguments": {
         "baud_rate": 115200,
         "control_mode": "open_loop",
+        "controller_model": "SBLMG2360T",
         "counts_per_revolution": 90,
         "flash": "PMOD 7 1,PMOD 8 1,PINA 7 17,PINA 8 33,PPOL 7 0,PPOL 8 1,PMIN 7 0,PMIN 8 0,PMAX 7 3000,PMAX 8 3000,MDIR 1 0,MDIR 2 0,MMOD 1 0,MMOD 2 0,ALIM 1 300,ALIM 2 300,RWD 1000",
         "full_scale_wheel_speed": 11.435105774728417,
@@ -72,6 +73,7 @@
       "params": {
         "baud_rate": 115200,
         "control_mode": "open_loop",
+        "controller_model": "SBLMG2360T",
         "counts_per_revolution": 90,
         "flash": [
           "PMOD 7 1",

@@ -29,6 +29,7 @@ def roboteq_motor_driver(
     right_is_reversed: bool = False,
     max_wheel_speed: float = 0.0,
     full_scale_wheel_speed: float = 0.0,
+    controller_model: str = '',
     flash: str = '',
 ):
     bl = BetterLaunch()
@@ -43,6 +44,8 @@ def roboteq_motor_driver(
     }
     if max_wheel_speed:
         parameters['max_wheel_speed'] = max_wheel_speed
+    if controller_model:
+        parameters['controller_model'] = controller_model
     if flash:
         parameters['flash'] = flash.split(',')
     if full_scale_wheel_speed:

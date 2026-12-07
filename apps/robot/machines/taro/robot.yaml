@@ -21,6 +21,7 @@ platform:
     roboteq:
       max_linear_acceleration_meters_per_second_squared: 5.0
       max_angular_acceleration_radians_per_second_squared: 7.5
+      controller_model: SBLMG2360T
       flash:
         # Controller flash asserted by roboteq_motor_driver at connect.
         # RC receiver: connector pins 15/2 = pulse inputs 7/8.

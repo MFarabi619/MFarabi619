@@ -140,6 +140,12 @@ class Drivetrain(StrictRecord):
     odrive_usb: dict = {}
     svd48v: dict = {}
 
+    @model_validator(mode='after')
+    def require_roboteq_controller_model_with_flash(self):
+        if self.roboteq.get('flash') and not self.roboteq.get('controller_model'):
+            raise ValueError('roboteq flash needs a declared controller_model')
+        return self
+
     def model_settings(self, model):
         return getattr(self, model, {})
 

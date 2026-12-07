@@ -45,6 +45,14 @@ def test_unknown_keys_are_rejected(tmp_path):
         load_machine('typo', tmp_path)
 
 
+def test_roboteq_flash_without_a_controller_model_is_rejected(tmp_path):
+    write_machine(
+        tmp_path, 'unnamed',
+        'platform: {drivetrain: {model: roboteq, roboteq: {flash: {RWD: 1000}}}}\n')
+    with pytest.raises(MachineError, match='roboteq flash needs a declared controller_model'):
+        load_machine('unnamed', tmp_path)
+
+
 def test_missing_machine_file_is_named(tmp_path):
     with pytest.raises(MachineError, match='ghost has no robot.yaml'):
         load_machine('ghost', tmp_path)

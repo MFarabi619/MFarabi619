@@ -41,10 +41,14 @@ def test_connect_disables_echo(make_roboteq_driver):
     assert port.written[0] == b'^ECHOF 1\r'
 
 
+GBLG2660T_IDENTITY = b'TRN=GBLG2XXX:GBLG2660T\r'
+
+
 def test_flash_drift_is_corrected_and_saved(make_roboteq_driver):
     node, port = make_roboteq_driver(
-        flash=['PMOD 7 1', 'RWD 1000'],
-        connect_replies=[b'PMOD=0\r', b'RWD=1000\r', b'PMOD=1\r'])
+        controller_model='GBLG2660T', flash=['PMOD 7 1', 'RWD 1000'],
+        connect_replies=[
+            GBLG2660T_IDENTITY, b'PMOD=0\r', b'RWD=1000\r', b'PMOD=1\r'])
     assert b'~PMOD 7\r' in port.written
     assert b'^PMOD 7 1\r' in port.written
     assert b'%EESAV\r' in port.written
@@ -53,8 +57,8 @@ def test_flash_drift_is_corrected_and_saved(make_roboteq_driver):
 
 def test_flash_in_sync_writes_nothing(make_roboteq_driver):
     node, port = make_roboteq_driver(
-        flash=['PMOD 7 1', 'RWD 1000'],
-        connect_replies=[b'PMOD=1\r', b'RWD=1000\r'])
+        controller_model='GBLG2660T', flash=['PMOD 7 1', 'RWD 1000'],
+        connect_replies=[GBLG2660T_IDENTITY, b'PMOD=1\r', b'RWD=1000\r'])
     assert b'^PMOD 7 1\r' not in port.written
     assert b'%EESAV\r' not in port.written
 
@@ -62,8 +66,20 @@ def test_flash_in_sync_writes_nothing(make_roboteq_driver):
 def test_flash_rejected_write_fails_startup(make_roboteq_driver):
     with pytest.raises(RuntimeError, match='PMIN 7 500'):
         make_roboteq_driver(
-            flash=['PMIN 7 500'],
-            connect_replies=[b'PMIN=1000\r', b'PMIN=1000\r'])
+            controller_model='GBLG2660T', flash=['PMIN 7 500'],
+            connect_replies=[GBLG2660T_IDENTITY, b'PMIN=1000\r', b'PMIN=1000\r'])
+
+
+def test_flash_on_another_controller_model_fails_startup(make_roboteq_driver):
+    with pytest.raises(RuntimeError, match='GBLG2660T is not the declared SBLMG2360T'):
+        make_roboteq_driver(
+            controller_model='SBLMG2360T', flash=['ALIM 1 1200'],
+            connect_replies=[GBLG2660T_IDENTITY])
+
+
+def test_flash_without_a_declared_controller_model_fails_startup(make_roboteq_driver):
+    with pytest.raises(RuntimeError, match='needs a declared controller_model'):
+        make_roboteq_driver(flash=['RWD 1000'])
 
 
 def test_velocity_command_sends_rpm_per_channel(make_roboteq_driver):

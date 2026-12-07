@@ -157,6 +157,7 @@ class RoboteqMotorDriver(Node):
         self.declare_parameter('max_wheel_speed', math.inf)
         self.declare_parameter('control_mode', 'speed')
         self.declare_parameter('full_scale_wheel_speed', 0.0)
+        self.declare_parameter('controller_model', '')
         self.declare_parameter('flash', [''])
         for side in ('left', 'right'):
             self.declare_parameter(f'{side}_is_reversed', False)
@@ -242,12 +243,25 @@ class RoboteqMotorDriver(Node):
         channel = arguments[0] if len(arguments) == 2 else None
         return self.bus.query_configuration(code, argument=channel)[0]
 
+    def require_declared_controller_model_connected(self):
+        declared_controller_model = self.get_parameter('controller_model').value
+        if not declared_controller_model:
+            raise RuntimeError('roboteq flash needs a declared controller_model')
+        connected_controller_model = self.bus.query_text('TRN').split(':')[-1]
+        if connected_controller_model != declared_controller_model:
+            raise RuntimeError(
+                f'connected controller model {connected_controller_model} is not the '
+                f'declared {declared_controller_model}; flash configuration left untouched')
+
     def assert_flash_configuration(self):
         declarations = [
             entry.split()
             for entry in self.get_parameter('flash').value
             if entry.strip()
         ]
+        if not declarations:
+            return
+        self.require_declared_controller_model_connected()
         drifted = [
             declaration for declaration in declarations
             if self.read_flash_value(declaration) != int(declaration[-1])

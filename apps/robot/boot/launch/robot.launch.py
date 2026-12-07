@@ -123,6 +123,7 @@ def launch_motor_driver(machine, drivetrain_model, max_wheel_speed, wheel_radius
             full_scale_wheel_speed=(
                 full_scale_linear_velocity_meters_per_second / wheel_radius
                 if full_scale_linear_velocity_meters_per_second is not None else 0.0),
+            controller_model=drivetrain.roboteq.get('controller_model', ''),
             flash=','.join(flash_declarations(drivetrain.roboteq.get('flash', {}))),
         )
     elif drivetrain_model == 'analog_throttle':
