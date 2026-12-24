@@ -31,6 +31,10 @@
         "@pulumi/mcp-server@latest",
         "stdio"
       ]
+    },
+    "penpot": {
+      "type": "http",
+      "url": "https://design.penpot.app/mcp/stream?userToken=${PENPOT_MCP_KEY}"
     }
   }
 }
