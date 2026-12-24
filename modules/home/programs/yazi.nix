@@ -13,7 +13,6 @@
         git
         sudo
         lazygit
-        restore
         yatline
         smart-paste
         smart-enter
