@@ -307,7 +307,7 @@
         quickemu
         rsync
         binsider
-        jetbrains.idea
+        intellij-idea
         mission-planner
         vscode-extensions.llvm-vs-code-extensions.lldb-dap
       ]
