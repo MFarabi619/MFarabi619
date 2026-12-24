@@ -1289,3 +1289,16 @@ cargo install espup esp-config --features="tui"
 #+begin_src zsh
 cargo install dioxus-cli
 #+end_src
+
+* Update Release
+
+#+begin_src zsh
+freebsd-version -ku
+doas freebsd-update fetch
+doas freebsd-update install
+freebsd-update -r 15.2-RELEASE upgrade
+doas freebsd-update install
+doas reboot
+doas pkg update && pkg upgrade -y
+doas freebsd-update install
+#+end_src
