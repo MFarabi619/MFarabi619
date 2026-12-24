@@ -106,12 +106,9 @@
           "slides.apidae.systems" = "http://macos:3030";
           "http://microvisor.systems" = "http://10.0.0.236";
           "canopeo.apidae.systems" = "http://127.0.0.1:8080";
-          "tandemrobotics.ca" = "http://127.0.0.1:4321";
-          # "tandemrobotics.ca" = config.services.anubis.instances.tandemrobotics.settings.BIND;
         }
       )
       {
-
         "${config.services.cgit."cgit".nginx.virtualHost}".extraConfig =
           "reverse_proxy http://localhost:${toString config.services.nginx.defaultHTTPListenPort}";
 
@@ -157,6 +154,17 @@
         + lib.optionalString config.services.plantuml-server.enable ''
           handle /plantuml* {
             reverse_proxy :${toString config.services.plantuml-server.listenPort}
+          }
+        '';
+
+        "www.tandemrobotics.ca".extraConfig = "redir https://tandemrobotics.ca{uri} permanent";
+        "tandemrobotics.ca".extraConfig = ''
+          root * /srv/tandemrobotics.ca
+          file_server
+          header /_astro/* Cache-Control "public, max-age=31536000, immutable"
+          handle_errors 404 {
+            rewrite * /404.html
+            file_server
           }
         '';
 
