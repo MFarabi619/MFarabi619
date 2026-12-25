@@ -32,7 +32,7 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
 
     stylix = {
-      url = "github:danth/stylix";
+      url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
