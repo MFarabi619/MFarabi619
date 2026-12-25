@@ -83,11 +83,11 @@
     ]
     ++ [
       "f3d"
+      "bbrew"
       "libgcrypt"
       "netscanner"
       "opencascade"
       "atopile/tap/atopile"
-      "Valkyrie00/homebrew-bbrew/bbrew"
     ];
 
     casks = [
