@@ -13,6 +13,7 @@
     gnupg.home = "${config.home.homeDirectory}/.gnupg";
 
     secrets = {
+      ATTIC_TOKEN = {};
       PULUMI_CONFIG_PASSPHRASE = {};
     };
   };
