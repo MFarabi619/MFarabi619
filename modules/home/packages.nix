@@ -23,6 +23,7 @@
         poppler-utils
         epub-thumbnailer
         ffmpegthumbnailer
+        (aspellWithDicts (dicts: [ dicts.en ]))
       ]
       ++ [
         # fritzing # FIXME: broken, last try on Oct 25, 2026 4:01pm
