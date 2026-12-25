@@ -16,7 +16,7 @@
 
     signing = {
       format = "openpgp";
-      signByDefault = false;
+      signByDefault = true;
       key = config.accounts.email.accounts.personal.gpg.key or null;
     };
 
