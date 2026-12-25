@@ -88,9 +88,6 @@
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "doom-emacs-unstraightened.cachix.org-1:O5oOlRPnmQEvVaFyuMTmthCEooHbrg54WgSLR07tmg4="
       ]
-      ++ lib.optionals (!(config.services.atticd.enable or false)) [
-        "mfarabi:9j4mW1ebyKidbRB59Wjxer85IyggTyl0/nPRF2W3M7Y="
-      ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
         "nix-darwin.cachix.org-1:LxMyKzQk7Uqkc1Pfq5uhm9GSn07xkERpy+7cpwc006A="
       ]
