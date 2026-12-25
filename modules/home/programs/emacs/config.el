@@ -51,7 +51,6 @@
   compilation-scroll-output t
   find-file-visit-truename nil
   ;; browse-url-browser-function 'browse-url-default-browser
-  projectile-project-search-path '("~/workspace/" "~/Documents/")
 
   gdb-debuginfod-enable-setting t
   gud-gdb-command-name "arm-none-eabi-gdb -i=mi")
