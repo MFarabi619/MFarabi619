@@ -1,4 +1,8 @@
-# { config, pkgs, lib, ... }:
+{
+  lib,
+  config,
+  ...
+}:
 {
   # To use the `nix` from `inputs.nixpkgs` on templates using the standalone `home-manager` template
 
@@ -9,4 +13,8 @@
   # home.packages = [
   #   config.nix.package
   # ];
+
+  nix = lib.mkIf (config.nix.package != null) {
+    extraOptions = "!include ${config.sops.templates.nix-access-tokens.path}";
+  };
 }
