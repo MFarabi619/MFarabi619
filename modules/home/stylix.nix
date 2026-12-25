@@ -56,8 +56,8 @@
       sizes = {
         popups = 12;
         desktop = 12;
-        terminal = 14;
-        applications = 14;
+        terminal = 15;
+        applications = 15;
       };
 
       emoji = {
