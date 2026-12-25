@@ -113,6 +113,7 @@
 ;;                                        (hass-dash-toggle :entity-id "switch.entry_light"))))))
 
 (dolist (dir '("~/MFarabi619/" "~/workspace/apidae-systems/src/")) (add-to-list 'safe-local-variable-directories dir))
+(add-to-list 'trusted-content "~/MFarabi619/")
 
 (after!       direnv        (direnv-mode -1))
 ;; (after!       codemetrics   (codemetrics-mode 1))
@@ -142,17 +143,17 @@
 ;; FIXME: devicetree-ts-mode 0.3 queries `labeled_item', dropped by tree-sitter-devicetree 0.13.0 on Feb 23, 2025; upstream mode unmaintained since Jan 17, 2024
 (after!       devicetree-ts-mode
   (setq devicetree-ts-mode--font-lock-settings
-        (mapcar (lambda (rule)
-                  (if (eq (nth 2 rule) 'label)
-                      (car (treesit-font-lock-rules
-                            :language 'devicetree
-                            :feature 'label
-                            '((node label: (identifier) @font-lock-constant-face)
-                              (property label: (identifier) @font-lock-constant-face)
-                              (memory_reservation label: (identifier) @font-lock-constant-face))))
-                    rule))
-                devicetree-ts-mode--font-lock-settings)))
-(after!       gnus          (setopt gnus-secondary-select-methods nil mm-text-html-renderer 'shr mm-inline-large-images t mm-discouraged-alternatives '("text/plain" "text/richtext") shr-use-colors nil shr-max-width 100 shr-max-image-proportion 0.6 shr-use-fonts nil gnus-select-method '(nnmaildir "local" (directory "~/Maildir/personal"))))
+    (mapcar (lambda (rule)
+              (if (eq (nth 2 rule) 'label)
+                (car (treesit-font-lock-rules
+                       :language 'devicetree
+                       :feature 'label
+                       '((node label: (identifier) @font-lock-constant-face)
+                          (property label: (identifier) @font-lock-constant-face)
+                          (memory_reservation label: (identifier) @font-lock-constant-face))))
+                rule))
+      devicetree-ts-mode--font-lock-settings)))
+(after!       gnus          (setopt gnus-secondary-select-methods nil mm-text-html-renderer 'shr mm-inline-large-images t mm-discouraged-alternatives '("text/plain" "text/richtext") shr-use-colors nil shr-max-width 100 shr-max-image-proportion 0.6 shr-use-fonts nil gnus-select-method '(nnmaildir "local" (directory "~/Maildir/mfarabi619@gmail.com"))))
 (after!       rustic-mode   (setopt lsp-rust-features "all" lsp-rust-unstable-features t lsp-rust-analyzer-implicit-drops t lsp-rust-analyzer-lens-references-adt-enable t lsp-rust-analyzer-lens-references-trait-enable t lsp-rust-analyzer-lens-references-method-enable t lsp-rust-analyzer-lens-references-enum-variant-enable t lsp-rust-analyzer-display-lifetime-elision-hints-enable t lsp-rust-analyzer-display-lifetime-elision-hints-use-parameter-names t))
 (after!       which-key     (add-to-list 'which-key-replacement-alist '(("" . "\\`+?evil[-:]?\\(?:a-\\)?\\(.*\\)") . (nil . "◂\\1"))) (add-to-list 'which-key-replacement-alist '(("\\`g s" . "\\`evilem--?motion-\\(.*\\)") . (nil . "◃\\1"))))
 (after!       xwidget       (setopt browse-url-browser-function #'xwidget-webkit-browse-url xwidget-webkit-enable-plugins t)
@@ -199,32 +200,28 @@
     mu4e-index-cleanup nil
     mu4e-index-lazy-check t
     mu4e-context-policy 'ask-if-none
+    mu4e-read-option-use-builtin nil
     mu4e-compose-context-policy 'always-ask
-    mu4e-maildir (expand-file-name "~/Maildir"))
-  (setq mu4e-contexts
-    (list
-      (make-mu4e-context
-        :name "Gmail"
-        :match-func (lambda (msg)
-                      (when msg
-                        (string-prefix-p "/personal" (mu4e-message-field msg :maildir))))
-        :vars '((user-mail-address     . "mfarabi619@gmail.com")
-                 (mu4e-sent-folder      . "/personal/[Gmail]/Sent Mail")
-                 (mu4e-drafts-folder    . "/personal/[Gmail]/Drafts")
-                 (mu4e-trash-folder     . "/personal/[Gmail]/Trash")
-                 (mu4e-refile-folder    . "/personal/[Gmail]/All Mail")
-                 (smtpmail-smtp-user    . "mfarabi619@gmail.com")))
-      (make-mu4e-context
-        :name "apidaesystems"
-        :match-func (lambda (msg)
-                      (when msg
-                        (string-prefix-p "/apidaesystems" (mu4e-message-field msg :maildir))))
-        :vars '((user-mail-address     . "farabi@apidaesystems.ca")
-                 (mu4e-sent-folder      . "/apidaesystems/[Gmail]/Sent Mail")
-                 (mu4e-drafts-folder    . "/apidaesystems/[Gmail]/Drafts")
-                 (mu4e-trash-folder     . "/apidaesystems/[Gmail]/Trash")
-                 (mu4e-refile-folder    . "/apidaesystems/[Gmail]/All Mail")
-                 (smtpmail-smtp-user    . "farabi@apidaesystems.ca")))))
+    mu4e-maildir (expand-file-name "~/Maildir")
+    message-send-mail-function #'message-send-mail-with-sendmail)
+  (let ((addresses '("mfarabi619@gmail.com" "farabi@jsquared.com" "farabi@apidaesystems.ca" "farabi@tandemrobotics.ca")))
+    (setq +mu4e-gmail-accounts (mapcar (lambda (address) (cons address address)) addresses)
+      mu4e-contexts
+      (mapcar
+        (lambda (address)
+          (let ((maildir (concat "/" address)))
+            (make-mu4e-context
+              :name address
+              :match-func (lambda (msg)
+                            (when msg
+                              (string-prefix-p (concat maildir "/") (mu4e-message-field msg :maildir))))
+              :vars `((user-mail-address  . ,address)
+                       (mu4e-sent-folder   . ,(concat maildir "/[Gmail]/Sent Mail"))
+                       (mu4e-drafts-folder . ,(concat maildir "/[Gmail]/Drafts"))
+                       (mu4e-trash-folder  . ,(concat maildir "/[Gmail]/Trash"))
+                       (mu4e-refile-folder . ,(concat maildir "/[Gmail]/All Mail"))
+                       (smtpmail-smtp-user . ,address)))))
+        addresses)))
   ;; (use-package! mu4e-views        :config (setopt mu4e-views-completion-method 'default mu4e-views-default-view-method "html" mu4e-views-auto-view-selected-message t mu4e-views-next-previous-message-behaviour 'stick-to-current-window) (mu4e-views-mu4e-use-view-msg-method "html"))
   (use-package! mu4e-column-faces :config (mu4e-column-faces-mode 1))
   (use-package! mu4e-marker-icons :config (mu4e-marker-icons-mode 1)))
