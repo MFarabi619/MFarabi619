@@ -1,0 +1,603 @@
+#+TITLE: Nand to Tetris
+#+auto_tangle: t
+
+* Project 1: Boolean Logic
+:PROPERTIES:
+:header-args:nand2tetris: :mkdirp yes :tangle (concat "~/workspace/nand2tetris/projects/projects/01/" (nth 4 (org-heading-components)) ".hdl")
+:END:
+
+** Not
+
+| a | out |
+|---+-----|
+| 0 |   1 |
+| 1 |   0 |
+
+#+begin_src nand2tetris
+CHIP Not {
+    IN in;
+    OUT out;
+
+    PARTS:
+    Nand(a=in, b=in, out=out);
+}
+#+end_src
+
+** And
+
+| a | b | out |
+|---+---+-----|
+| 0 | 0 |   0 |
+| 1 | 0 |   0 |
+| 0 | 1 |   0 |
+| 1 | 1 |   1 |
+
+#+begin_src nand2tetris
+CHIP And {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    Nand(a=a, b=b, out=x);
+    Not(in=x, out=out);
+}
+#+end_src
+
+** Or
+
+| a | b | out |
+|---+---+-----|
+| 0 | 0 |   0 |
+| 1 | 0 |   1 |
+| 0 | 1 |   1 |
+| 1 | 1 |   1 |
+
+#+begin_src nand2tetris
+CHIP Or {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    Not(in=a, out=nota);
+    Not(in=b, out=notb);
+    Nand(a=nota, b=notb, out=out);
+}
+#+end_src
+
+** Xor
+
+| a | b | out |
+|---+---+-----|
+| 0 | 0 |   0 |
+| 0 | 1 |   1 |
+| 1 | 0 |   1 |
+| 1 | 1 |   0 |
+
+#+begin_src nand2tetris
+CHIP Xor {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    Not (in=a, out=nota);
+    Not (in=b, out=notb);
+    And (a=a, b=notb, out=w1);
+    And (a=nota, b=b, out=w2);
+    Or (a=w1, b=w2, out=out);
+}
+#+end_src
+
+** Mux
+
+| a | b | sel | out |
+|---+---+-----+-----|
+| 0 | 0 |   0 |  0  |
+| 0 | 0 |   1 |  0  |
+| 0 | 1 |   0 |  0  |
+| 1 | 0 |   1 |  0  |
+| 0 | 1 |   1 |  1  |
+| 1 | 0 |   0 |  1  |
+| 1 | 1 |   0 |  1  |
+| 1 | 1 |   1 |  1  |
+
+#+begin_src nand2tetris
+CHIP Mux {
+    IN a, b, sel;
+    OUT out;
+
+    PARTS:
+    Not(in=sel, out=w1);
+    And(a=a, b=w1, out=w2);
+    And(a=b, b=sel, out=w3);
+    Or(a=w2, b=w3, out=out);
+}
+#+end_src
+
+** DMux
+
+| in | sel | a | b |
+|----+-----+---+---|
+|  0 |   0 | 0 | 0 |
+|  0 |   1 | 0 | 0 |
+|  1 |   0 | 1 | 0 |
+|  1 |   1 | 0 | 1 |
+
+#+begin_src nand2tetris
+CHIP DMux {
+    IN in, sel;
+    OUT a, b;
+
+    PARTS:
+    And(a=in, b=sel, out=b);
+    Not(in=sel, out=notsel);
+    And(a=in, b=notsel, out=a);
+}
+#+end_src
+
+** Not16
+
+| in[i] | out[i] |
+|-------+--------|
+|     0 |      1 |
+|     1 |      0 |
+
+#+begin_src nand2tetris
+CHIP Not16 {
+    IN in[16];
+    OUT out[16];
+
+    PARTS:
+    Not(in=in[0], out=out[0]);
+    Not(in=in[1], out=out[1]);
+    Not(in=in[2], out=out[2]);
+    Not(in=in[3], out=out[3]);
+    Not(in=in[4], out=out[4]);
+    Not(in=in[5], out=out[5]);
+    Not(in=in[6], out=out[6]);
+    Not(in=in[7], out=out[7]);
+    Not(in=in[8], out=out[8]);
+    Not(in=in[9], out=out[9]);
+    Not(in=in[10], out=out[10]);
+    Not(in=in[11], out=out[11]);
+    Not(in=in[12], out=out[12]);
+    Not(in=in[13], out=out[13]);
+    Not(in=in[14], out=out[14]);
+    Not(in=in[15], out=out[15]);
+}
+#+end_src
+
+** And16
+
+| a[i] | b[i] | out[i] |
+|------+------+--------|
+|    0 |    0 |      0 |
+|    0 |    1 |      0 |
+|    1 |    0 |      0 |
+|    1 |    1 |      1 |
+
+#+begin_src nand2tetris
+CHIP And16 {
+    IN a[16], b[16];
+    OUT out[16];
+
+    PARTS:
+    And(a=a[0], b=b[0], out=out[0]);
+    And(a=a[1], b=b[1], out=out[1]);
+    And(a=a[2], b=b[2], out=out[2]);
+    And(a=a[3], b=b[3], out=out[3]);
+    And(a=a[4], b=b[4], out=out[4]);
+    And(a=a[5], b=b[5], out=out[5]);
+    And(a=a[6], b=b[6], out=out[6]);
+    And(a=a[7], b=b[7], out=out[7]);
+    And(a=a[8], b=b[8], out=out[8]);
+    And(a=a[9], b=b[9], out=out[9]);
+    And(a=a[10], b=b[10], out=out[10]);
+    And(a=a[11], b=b[11], out=out[11]);
+    And(a=a[12], b=b[12], out=out[12]);
+    And(a=a[13], b=b[13], out=out[13]);
+    And(a=a[14], b=b[14], out=out[14]);
+    And(a=a[15], b=b[15], out=out[15]);
+}
+#+end_src
+
+** Or16
+
+| a[i] | b[i] | out[i] |
+|------+------+--------|
+|    0 |    0 |      0 |
+|    0 |    1 |      1 |
+|    1 |    0 |      1 |
+|    1 |    1 |      1 |
+
+#+begin_src nand2tetris
+CHIP Or16 {
+    IN a[16], b[16];
+    OUT out[16];
+
+    PARTS:
+    Or(a=a[0], b=b[0], out=out[0]);
+    Or(a=a[1], b=b[1], out=out[1]);
+    Or(a=a[2], b=b[2], out=out[2]);
+    Or(a=a[3], b=b[3], out=out[3]);
+    Or(a=a[4], b=b[4], out=out[4]);
+    Or(a=a[5], b=b[5], out=out[5]);
+    Or(a=a[6], b=b[6], out=out[6]);
+    Or(a=a[7], b=b[7], out=out[7]);
+    Or(a=a[8], b=b[8], out=out[8]);
+    Or(a=a[9], b=b[9], out=out[9]);
+    Or(a=a[10], b=b[10], out=out[10]);
+    Or(a=a[11], b=b[11], out=out[11]);
+    Or(a=a[12], b=b[12], out=out[12]);
+    Or(a=a[13], b=b[13], out=out[13]);
+    Or(a=a[14], b=b[14], out=out[14]);
+    Or(a=a[15], b=b[15], out=out[15]);
+}
+#+end_src
+
+** Mux16
+
+| sel | out[i] |
+|-----+--------|
+|   0 | a[i]   |
+|   1 | b[i]   |
+
+#+begin_src nand2tetris
+CHIP Mux16 {
+    IN a[16], b[16], sel;
+    OUT out[16];
+
+    PARTS:
+    Mux(a=a[0], b=b[0], sel=sel, out=out[0]);
+    Mux(a=a[1], b=b[1], sel=sel, out=out[1]);
+    Mux(a=a[2], b=b[2], sel=sel, out=out[2]);
+    Mux(a=a[3], b=b[3], sel=sel, out=out[3]);
+    Mux(a=a[4], b=b[4], sel=sel, out=out[4]);
+    Mux(a=a[5], b=b[5], sel=sel, out=out[5]);
+    Mux(a=a[6], b=b[6], sel=sel, out=out[6]);
+    Mux(a=a[7], b=b[7], sel=sel, out=out[7]);
+    Mux(a=a[8], b=b[8], sel=sel, out=out[8]);
+    Mux(a=a[9], b=b[9], sel=sel, out=out[9]);
+    Mux(a=a[10], b=b[10],sel=sel, out=out[10]);
+    Mux(a=a[11], b=b[11],sel=sel, out=out[11]);
+    Mux(a=a[12], b=b[12],sel=sel, out=out[12]);
+    Mux(a=a[13], b=b[13],sel=sel, out=out[13]);
+    Mux(a=a[14], b=b[14],sel=sel, out=out[14]);
+    Mux(a=a[15], b=b[15],sel=sel, out=out[15]);
+}
+#+end_src
+
+** Or8Way
+
+| in       | out |
+|----------+-----|
+| all 0    |   0 |
+| any 1    |   1 |
+
+#+begin_src nand2tetris
+CHIP Or8Way {
+    IN in[8];
+    OUT out;
+
+    PARTS:
+    Or(a=in[0], b=in[1], out=w1);
+    Or(a=in[2], b=w1, out=w2);
+    Or(a=in[3], b=w2, out=w3);
+    Or(a=in[4], b=w3, out=w4);
+    Or(a=in[5], b=w4, out=w5);
+    Or(a=in[6], b=w5, out=w6);
+    Or(a=in[7], b=w6, out=out);
+}
+#+end_src
+
+** Mux4Way16
+
+| sel[1] | sel[0] | out |
+|--------+--------+-----|
+|      0 |      0 | a   |
+|      0 |      1 | b   |
+|      1 |      0 | c   |
+|      1 |      1 | d   |
+
+#+begin_src nand2tetris
+CHIP Mux4Way16 {
+    IN a[16], b[16], c[16], d[16], sel[2];
+    OUT out[16];
+
+    PARTS:
+    Mux16(a=a, b=b, sel=sel[0], out=ab);
+    Mux16(a=c, b=d, sel=sel[0], out=cd);
+    Mux16(a=ab, b=cd, sel=sel[1], out=out);
+}
+#+end_src
+
+** Mux8Way16
+
+| sel[2] | sel[1] | sel[0] | out |
+|--------+--------+--------+-----|
+|      0 |      0 |      0 | a   |
+|      0 |      0 |      1 | b   |
+|      0 |      1 |      0 | c   |
+|      0 |      1 |      1 | d   |
+|      1 |      0 |      0 | e   |
+|      1 |      0 |      1 | f   |
+|      1 |      1 |      0 | g   |
+|      1 |      1 |      1 | h   |
+
+#+begin_src nand2tetris
+CHIP Mux8Way16 {
+    IN a[16], b[16], c[16], d[16],
+       e[16], f[16], g[16], h[16],
+       sel[3];
+    OUT out[16];
+
+    PARTS:
+    Mux4Way16(a=a, b=b, c=c, d=d, sel=sel[0..1], out=abcd);
+    Mux4Way16(a=e, b=f, c=g, d=h, sel=sel[0..1], out=efgh);
+    Mux16(a=abcd, b=efgh, sel=sel[2], out=out);
+}
+#+end_src
+
+** DMux4Way
+
+| sel[1] | sel[0] | a  | b  | c  | d  |
+|--------+--------+----+----+----+----|
+|      0 |      0 | in | 0  | 0  | 0  |
+|      0 |      1 | 0  | in | 0  | 0  |
+|      1 |      0 | 0  | 0  | in | 0  |
+|      1 |      1 | 0  | 0  | 0  | in |
+
+#+begin_src nand2tetris
+CHIP DMux4Way {
+    IN in, sel[2];
+    OUT a, b, c, d;
+
+    PARTS:
+    DMux(in=in, sel=sel[1], a=ab, b=cd);
+    DMux(in=ab, sel=sel[0], a=a, b=b);
+    DMux(in=cd, sel=sel[0], a=c, b=d);
+}
+#+end_src
+
+** DMux8Way
+
+| sel[2] | sel[1] | sel[0] | a  | b  | c  | d  | e  | f  | g  | h  |
+|--------+--------+--------+----+----+----+----+----+----+----+----|
+|      0 |      0 |      0 | in | 0  | 0  | 0  | 0  | 0  | 0  | 0  |
+|      0 |      0 |      1 | 0  | in | 0  | 0  | 0  | 0  | 0  | 0  |
+|      0 |      1 |      0 | 0  | 0  | in | 0  | 0  | 0  | 0  | 0  |
+|      0 |      1 |      1 | 0  | 0  | 0  | in | 0  | 0  | 0  | 0  |
+|      1 |      0 |      0 | 0  | 0  | 0  | 0  | in | 0  | 0  | 0  |
+|      1 |      0 |      1 | 0  | 0  | 0  | 0  | 0  | in | 0  | 0  |
+|      1 |      1 |      0 | 0  | 0  | 0  | 0  | 0  | 0  | in | 0  |
+|      1 |      1 |      1 | 0  | 0  | 0  | 0  | 0  | 0  | 0  | in |
+
+#+begin_src nand2tetris
+CHIP DMux8Way {
+    IN in, sel[3];
+    OUT a, b, c, d, e, f, g, h;
+
+    PARTS:
+    DMux(in=in, sel=sel[2], a=abcd, b=efgh);
+    DMux4Way(in=abcd, sel=sel[0..1], a=a, b=b, c=c, d=d);
+    DMux4Way(in=efgh, sel=sel[0..1], a=e, b=f, c=g, d=h);
+}
+#+end_src
+
+
+** Grade
+#+begin_src emacs-lisp :results silent
+(nand2tetris-grade "~/workspace/nand2tetris/projects/projects/01")
+#+end_src
+
+
+* Project 2: Boolean Arithmetic
+:PROPERTIES:
+:header-args:nand2tetris: :mkdirp yes :tangle (concat "~/workspace/nand2tetris/projects/projects/02/" (nth 4 (org-heading-components)) ".hdl")
+:END:
+
+** HalfAdder
+
+| a | b | sum | carry |
+|---+---+-----+-------|
+| 0 | 0 |   0 |     0 |
+| 0 | 1 |   1 |     0 |
+| 1 | 0 |   1 |     0 |
+| 1 | 1 |   0 |     1 |
+
+#+begin_src nand2tetris
+/**
+ ,* Computes the sum of two bits.
+ ,*/
+CHIP HalfAdder {
+    IN a, b;    // 1-bit inputs
+    OUT sum,    // Right bit of a + b
+        carry;  // Left bit of a + b
+
+    PARTS:
+
+    Xor(a=a, b=b, out=sum);
+    And(a=a, b=b, out=carry);
+}
+#+end_src
+
+** FullAdder
+
+| a | b | c | sum | carry |
+|---+---+---+-----+-------|
+| 0 | 0 | 0 |   0 |     0 |
+| 0 | 0 | 1 |   1 |     0 |
+| 0 | 1 | 0 |   1 |     0 |
+| 0 | 1 | 1 |   0 |     1 |
+| 1 | 0 | 0 |   1 |     0 |
+| 1 | 0 | 1 |   0 |     1 |
+| 1 | 1 | 0 |   0 |     1 |
+| 1 | 1 | 1 |   1 |     1 |
+
+#+begin_src nand2tetris
+/**
+ ,* Computes the sum of three bits.
+ ,*/
+CHIP FullAdder {
+    IN a, b, c;  // 1-bit inputs
+    OUT sum,     // Right bit of a + b + c
+        carry;   // Left bit of a + b + c
+
+    PARTS:
+    HalfAdder(a=a, b=b, sum=sumAB, carry=carryAB);
+    HalfAdder(a=sumAB, b=c, sum=sum, carry=carryABC);
+    Or(a=carryAB, b=carryABC, out=carry);
+
+}
+#+end_src
+
+** Add16
+
+| a[i] | b[i] | carry in | out[i] | carry out |
+|------+------+----------+--------+-----------|
+| 0    | 0    |        0 |      0 |         0 |
+| 0    | 1    |        0 |      1 |         0 |
+| 1    | 1    |        0 |      0 |         1 |
+| 1    | 1    |        1 |      1 |         1 |
+
+#+begin_src nand2tetris
+/**
+ ,* 16-bit adder: Adds two 16-bit two's complement values.
+ ,* The most significant carry bit is ignored.
+ ,*/
+CHIP Add16 {
+    IN a[16], b[16];
+    OUT out[16];
+
+    PARTS:
+    FullAdder(a=a[0], b=b[0], c=false, sum=out[0], carry=carry1);
+    FullAdder(a=a[1], b=b[1], c=carry1, sum=out[1], carry=carry2);
+    FullAdder(a=a[2], b=b[2], c=carry2, sum=out[2], carry=carry3);
+    FullAdder(a=a[3], b=b[3], c=carry3, sum=out[3], carry=carry4);
+    FullAdder(a=a[4], b=b[4], c=carry4, sum=out[4], carry=carry5);
+    FullAdder(a=a[5], b=b[5], c=carry5, sum=out[5], carry=carry6);
+    FullAdder(a=a[6], b=b[6], c=carry6, sum=out[6], carry=carry7);
+    FullAdder(a=a[7], b=b[7], c=carry7, sum=out[7], carry=carry8);
+    FullAdder(a=a[8], b=b[8], c=carry8, sum=out[8], carry=carry9);
+    FullAdder(a=a[9], b=b[9], c=carry9, sum=out[9], carry=carry10);
+    FullAdder(a=a[10], b=b[10], c=carry10, sum=out[10], carry=carry11);
+    FullAdder(a=a[11], b=b[11], c=carry11, sum=out[11], carry=carry12);
+    FullAdder(a=a[12], b=b[12], c=carry12, sum=out[12], carry=carry13);
+    FullAdder(a=a[13], b=b[13], c=carry13, sum=out[13], carry=carry14);
+    FullAdder(a=a[14], b=b[14], c=carry14, sum=out[14], carry=carry15);
+    FullAdder(a=a[15], b=b[15], c=carry15, sum=out[15]);
+}
+#+end_src
+
+** Inc16
+
+| in    | out   |
+|-------+-------|
+| 0     | 1     |
+| 1     | 2     |
+| 5     | 6     |
+| 65535 | 0     |
+
+#+begin_src nand2tetris
+/**
+ ,* 16-bit incrementer:
+ ,* out = in + 1
+ ,*/
+CHIP Inc16 {
+    IN in[16];
+    OUT out[16];
+
+    PARTS:
+    Add16(a=in, b[0]=true, out[0..15]=out);
+}
+#+end_src
+
+** ALU
+
+| zx | nx | zy | ny | f | no | out   |
+|----+----+----+----+---+----+-------|
+|  1 |  0 |  1 |  0 | 1 |  0 | 0     |
+|  1 |  1 |  1 |  1 | 1 |  1 | 1     |
+|  1 |  1 |  1 |  0 | 1 |  0 | -1    |
+|  0 |  0 |  1 |  1 | 0 |  0 | x     |
+|  1 |  1 |  0 |  0 | 0 |  0 | y     |
+|  0 |  0 |  1 |  1 | 0 |  1 | !x    |
+|  1 |  1 |  0 |  0 | 0 |  1 | !y    |
+|  0 |  0 |  1 |  1 | 1 |  1 | -x    |
+|  1 |  1 |  0 |  0 | 1 |  1 | -y    |
+|  0 |  1 |  1 |  1 | 1 |  1 | x + 1 |
+|  1 |  1 |  0 |  1 | 1 |  1 | y + 1 |
+|  0 |  0 |  1 |  1 | 1 |  0 | x - 1 |
+|  1 |  1 |  0 |  0 | 1 |  0 | y - 1 |
+|  0 |  0 |  0 |  0 | 1 |  0 | x + y |
+|  0 |  1 |  0 |  0 | 1 |  1 | x - y |
+|  0 |  0 |  0 |  1 | 1 |  1 | y - x |
+|  0 |  0 |  0 |  0 | 0 |  0 | x & y |
+|  0 |  1 |  0 |  1 | 0 |  1 | x \vert y |
+
+#+begin_src nand2tetris
+/**
+ ,* ALU (Arithmetic Logic Unit):
+ ,* Computes out = one of the following functions:
+ ,*                0, 1, -1,
+ ,*                x, y, !x, !y, -x, -y,
+ ,*                x + 1, y + 1, x - 1, y - 1,
+ ,*                x + y, x - y, y - x,
+ ,*                x & y, x | y
+ ,* on the 16-bit inputs x, y,
+ ,* according to the input bits zx, nx, zy, ny, f, no.
+ ,* In addition, computes the two output bits:
+ ,* if (out == 0) zr = 1, else zr = 0
+ ,* if (out < 0)  ng = 1, else ng = 0
+ ,*/
+// Implementation: Manipulates the x and y inputs
+// and operates on the resulting values, as follows:
+// if (zx == 1) sets x = 0        // 16-bit constant
+// if (nx == 1) sets x = !x       // bitwise not
+// if (zy == 1) sets y = 0        // 16-bit constant
+// if (ny == 1) sets y = !y       // bitwise not
+// if (f == 1)  sets out = x + y  // integer 2's complement addition
+// if (f == 0)  sets out = x & y  // bitwise and
+// if (no == 1) sets out = !out   // bitwise not
+
+CHIP ALU {
+    IN
+        x[16], y[16],  // 16-bit inputs
+        zx, // zero the x input?
+        nx, // negate the x input?
+        zy, // zero the y input?
+        ny, // negate the y input?
+        f,  // compute (out = x + y) or (out = x & y)?
+        no; // negate the out output?
+    OUT
+        out[16], // 16-bit output
+        zr,      // if (out == 0) equals 1, else 0
+        ng;      // if (out < 0)  equals 1, else 0
+
+    PARTS:
+        Mux16(a=x, b=false, sel=zx, out=xZeroed);
+        Not16(in=xZeroed, out=xZeroedNegated);
+        Mux16(a=xZeroed, b=xZeroedNegated, sel=nx, out=xPrepared);
+
+        Mux16(a=y, b=false, sel=zy, out=yZeroed);
+        Not16(in=yZeroed, out=yZeroedNegated);
+        Mux16(a=yZeroed, b=yZeroedNegated, sel=ny, out=yPrepared);
+
+        Add16(a=xPrepared, b=yPrepared, out=xPlusY);
+        And16(a=xPrepared, b=yPrepared, out=xAndY);
+
+        Mux16(a=xAndY, b=xPlusY, sel=f, out=functionResult);
+        Not16(in=functionResult, out=functionResultNegated);
+
+        Mux16(a=functionResult, b=functionResultNegated, sel=no, out=out, out[0..7]=outLowByte, out[8..15]=outHighByte, out[15]=ng);
+
+        Or8Way(in=outLowByte, out=lowByteNonZero);
+        Or8Way(in=outHighByte, out=highByteNonZero);
+        Or(a=lowByteNonZero, b=highByteNonZero, out=outNonZero);
+        Not(in=outNonZero, out=zr);
+}
+#+end_src
+
+** Grade
+#+begin_src emacs-lisp :results silent
+(nand2tetris-grade "~/workspace/nand2tetris/projects/projects/02")
+#+end_src
