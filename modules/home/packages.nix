@@ -50,7 +50,6 @@
         rustywind
         dioxus-cli
         sea-orm-cli
-        attic-client
         tailwindcss_4
         wasm-bindgen-cli
         rubyPackages_3_4.rails
