@@ -105,7 +105,7 @@
 ;; (package! pgmacs :recipe (:host github :repo "emarsden/pgmacs") :pin "04df50eb6cb1cc997deae9c5120ba66353601d3a")
 
 
-(package! kbd-mode       :recipe (:host github :repo "kmonad/kbd-mode")                  :pin "1c81889f00de92483b48a16bb32b4c2a5eddcfc1")
+(package! kbd-mode       :recipe (:host github :repo "kmonad/kbd-mode")                  :pin "bb21a64e6ed1e9fb7d71319f13fc4ed0d2f05c0b")
 (package! monet          :recipe (:host github :repo "stevemolitor/monet")               :pin "ee2e35557e8ae07de842c435486f7c152f3750e0")
 ;; (package! codemetrics    :recipe (:host github :repo "emacs-vs/codemetrics")             :pin "863a9ac167ecdf20f3730fd9d308d44314fce903")
 (package! kitty-graphics :recipe (:host github :repo "cashmeredev/kitty-graphics.el")    :pin "13666d4eb2ef4eeed24697c0326368eff3667dce")
