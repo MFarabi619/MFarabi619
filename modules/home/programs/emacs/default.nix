@@ -13,6 +13,16 @@
     doomDir = ./.;
     experimentalFetchTree = config.targets.genericLinux.enable;
 
+    emacsPackageOverrides = _eself: esuper: {
+      nand2tetris = esuper.nand2tetris.overrideAttrs (_: {
+        patches = [ ];
+        recipe = ''
+          (nand2tetris :fetcher github :repo "MFarabi619/nand2tetris.el"
+                       :files ("nand2tetris.el" "nand2tetris-chips.el" "nand2tetris.mjs"))
+        '';
+      });
+    };
+
     extraPackages =
       epkgs:
       let

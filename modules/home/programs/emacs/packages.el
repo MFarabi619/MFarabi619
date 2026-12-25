@@ -109,6 +109,7 @@
 (package! monet          :recipe (:host github :repo "stevemolitor/monet")               :pin "ee2e35557e8ae07de842c435486f7c152f3750e0")
 ;; (package! codemetrics    :recipe (:host github :repo "emacs-vs/codemetrics")             :pin "863a9ac167ecdf20f3730fd9d308d44314fce903")
 (package! kitty-graphics :recipe (:host github :repo "cashmeredev/kitty-graphics.el")    :pin "e9f3590da727ae17fa603a53c019b04bd31e46a1")
+(package! nand2tetris    :recipe (:host github :repo "MFarabi619/nand2tetris.el" :files ("nand2tetris.el" "nand2tetris-chips.el" "nand2tetris.mjs")) :pin "849a7a73efc765541627018a9e502edc5f629947")
 
 ;; (package! llm-tool-collection :recipe (:host github :repo "skissue/llm-tool-collection") :pin "6d2765a16dc10af2e1d1911bcabf6d7f287e0434")
 ;; FIXME: Cannot open load file: No such file or directory, hydra | https://github.com/l3kn/org-fc/issues/67
