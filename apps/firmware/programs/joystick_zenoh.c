@@ -1,7 +1,10 @@
+#include <string.h>
+
 #include <zenoh-pico.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/random/random.h>
+#include <zephyr/settings/settings.h>
 #include <zephyr/sys/byteorder.h>
 
 #include "joystick.h"
@@ -14,8 +17,9 @@ LOG_MODULE_REGISTER(joystick_zenoh, CONFIG_LOG_DEFAULT_LEVEL);
 #define JOY_TYPE_NAME "sensor_msgs::msg::dds_::Joy_"
 /* From `ros2 topic info -v`; changes only when sensor_msgs/Joy's definition does. */
 #define JOY_TYPE_HASH "RIHS01_0d356c79cad3401e35ffeb75a96a96e08be3ef896b8b83841d73e890989372c5"
-#define JOY_KEYEXPR                                                                                \
-	ROS_DOMAIN_ID "/" CONFIG_ROBOT_NAMESPACE "/joy_teleop/joy/" JOY_TYPE_NAME "/" JOY_TYPE_HASH
+#define JOY_KEYEXPR_FORMAT ROS_DOMAIN_ID "/%s/joy_teleop/joy/" JOY_TYPE_NAME "/" JOY_TYPE_HASH
+#define ROBOT_NAMESPACE_MAX_LENGTH 32
+#define JOY_KEYEXPR_MAX_LENGTH (sizeof(JOY_KEYEXPR_FORMAT) + ROBOT_NAMESPACE_MAX_LENGTH)
 
 #define CDR_LITTLE_ENDIAN 0x01
 #define JOY_FRAME_ID "joy"
@@ -54,6 +58,7 @@ struct rmw_zenoh_attachment {
 
 static uint8_t attachment_gid[ATTACHMENT_GID_BYTES];
 static int64_t sequence_number;
+static char joy_keyexpr[JOY_KEYEXPR_MAX_LENGTH];
 
 /* Zero header stamp: the board has no synced clock, and teleop_twist_joy stamps
  * the twist itself rather than using the Joy stamp.
@@ -105,6 +110,22 @@ static int publish_joy(const z_loaned_publisher_t *publisher)
 	return z_publisher_put(publisher, z_move(message_bytes), &options);
 }
 
+static const char *load_robot_namespace(void)
+{
+	static char robot_namespace[ROBOT_NAMESPACE_MAX_LENGTH + 1] = CONFIG_ROBOT_NAMESPACE;
+
+	if (IS_ENABLED(CONFIG_SETTINGS) && settings_subsys_init() == 0) {
+		char stored[ROBOT_NAMESPACE_MAX_LENGTH + 1];
+		ssize_t length = settings_load_one("robot/namespace", stored, sizeof(stored));
+
+		if (length > 0 && length <= ROBOT_NAMESPACE_MAX_LENGTH) {
+			memcpy(robot_namespace, stored, length);
+			robot_namespace[length] = '\0';
+		}
+	}
+	return robot_namespace;
+}
+
 static void wait_for_session(z_owned_session_t *session)
 {
 	while (true) {
@@ -114,7 +135,7 @@ static void wait_for_session(z_owned_session_t *session)
 		int result = zenoh_locator_open_session(session);
 
 		if (result == 0) {
-			LOG_INF("session open to %s, publishing %s", zenoh_locator_get(), JOY_KEYEXPR);
+			LOG_INF("session open to %s, publishing %s", zenoh_locator_get(), joy_keyexpr);
 			return;
 		}
 		LOG_WRN("z_open to %s failed (%d), retrying", zenoh_locator_get(), result);
@@ -129,8 +150,9 @@ static void joystick_zenoh_thread(void)
 	z_view_keyexpr_t keyexpr;
 
 	sys_rand_get(attachment_gid, sizeof(attachment_gid));
+	snprintk(joy_keyexpr, sizeof(joy_keyexpr), JOY_KEYEXPR_FORMAT, load_robot_namespace());
 	wait_for_session(&session);
-	z_view_keyexpr_from_str_unchecked(&keyexpr, JOY_KEYEXPR);
+	z_view_keyexpr_from_str_unchecked(&keyexpr, joy_keyexpr);
 	while (z_declare_publisher(z_loan(session), &publisher, z_loan(keyexpr), NULL) != 0) {
 		LOG_WRN("declare publisher failed, retrying");
 		k_sleep(K_SECONDS(RETRY_DELAY_SECONDS));
