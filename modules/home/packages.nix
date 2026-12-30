@@ -311,7 +311,6 @@
         rsync
         binsider
         intellij-idea
-        mission-planner
         vscode-extensions.llvm-vs-code-extensions.lldb-dap
       ]
       ++ lib.optionals stdenv.hostPlatform.isLinux (
