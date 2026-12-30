@@ -12,6 +12,7 @@ in
 {
   programs.docker-cli.enable = true;
   nixpkgs.config.allowUnfree = true;
+  programs.kitty.extraConfig = "include theme.conf";
 
   targets.genericLinux = {
     enable = true;
@@ -108,6 +109,7 @@ in
       "discord.nix"
       # "claude-code.nix"
       "command-not-found.nix"
+      "devenv.nix"
       "direnv.nix"
       "delta.nix"
       "eza.nix"

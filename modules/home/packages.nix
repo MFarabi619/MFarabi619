@@ -272,7 +272,6 @@
         # ============= ‍❄🕸 ================
         omnix
         nix-du # store visualizer
-        devenv
         vulnix
         cachix
         deadnix

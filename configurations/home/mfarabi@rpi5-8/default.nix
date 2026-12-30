@@ -48,6 +48,7 @@ in
       "bun.nix"
       "command-not-found.nix"
       "delta.nix"
+      "devenv.nix"
       "direnv.nix"
       "eza.nix"
       "fastfetch"

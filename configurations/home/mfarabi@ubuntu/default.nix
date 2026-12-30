@@ -64,6 +64,7 @@ in
       "btop.nix"
       "bun.nix"
       "command-not-found.nix"
+      "devenv.nix"
       "direnv.nix"
       "eza.nix"
       "fastfetch"

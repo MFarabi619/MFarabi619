@@ -52,6 +52,7 @@ in
       "btop.nix"
       "bun.nix"
       "command-not-found.nix"
+      "devenv.nix"
       "direnv.nix"
       "delta.nix"
       "eza.nix"

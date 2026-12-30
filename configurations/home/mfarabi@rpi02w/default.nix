@@ -39,6 +39,7 @@ in
       "bat.nix"
       "btop.nix"
       "bun.nix"
+      "devenv.nix"
       "direnv.nix"
       "eza.nix"
       "fastfetch"
