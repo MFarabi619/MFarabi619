@@ -10,6 +10,7 @@
       with pkgs;
       [
         android-tools
+        scrcpy
       ]
       ++ [
         vips
