@@ -9,6 +9,9 @@
     packages =
       with pkgs;
       [
+        android-tools
+      ]
+      ++ [
         vips
         godot
         ispell
