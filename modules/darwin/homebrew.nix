@@ -102,6 +102,7 @@
       "qgroundcontrol"
       "visual-studio-code"
       "raspberry-pi-imager"
+      "meta-vr-developer-hub"
     ]
     ++ [
       "gcc-arm-embedded"
