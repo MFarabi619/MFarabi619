@@ -115,7 +115,7 @@ source /home/mfarabi/MFarabi619/configurations/freebsd/.zshrc
 
 #+begin_src zsh
 mkdir ~/.config/hypr;
-ln -nfs /home/mfarabi/MFarabi619/modules/home/programs/hyprland/hypr /home/mfarabi/.config/hypr;
+ln -nfs /home/mfarabi/MFarabi619/configurations/freebsd/.config/hypr /home/mfarabi/.config/hypr;
 #+end_src
 
 [[https://github.com/doomemacs/doomemacs?tab=readme-ov-file#install][Doom Emacs]]
