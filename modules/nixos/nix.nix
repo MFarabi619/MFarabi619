@@ -5,7 +5,6 @@
   ...
 }:
 {
-  # All users can add Nix caches.
   nix = {
     gc.automatic = true;
     optimise.automatic = true;
@@ -63,14 +62,10 @@
         lib.optionals (!(config.services.atticd.enable or false)) [
           "http://framework-desktop:7070/mfarabi"
         ]
-        ++ [
-          "https://cache.nixos.org"
-          "https://cachix.cachix.org"
-          "https://devenv.cachix.org"
-          "https://nixpkgs.cachix.org"
-          "https://nix-community.cachix.org"
-          "https://doom-emacs-unstraightened.cachix.org"
-        ]
+        ++ [ "https://nix-community.cachix.org" ]
+        ++ lib.optionals (lib.any (user: user.programs.doom-emacs.enable or false) (
+          lib.attrValues config.home-manager.users
+        )) [ "https://doom-emacs-unstraightened.cachix.org" ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ "https://nix-darwin.cachix.org" ];
 
       trusted-substituters =
@@ -81,13 +76,11 @@
 
       trusted-public-keys = [
         "mfarabi:cjwJz/YeE658/5qWzdKljQ6h7FOr/SuH8KC1DYzBnR0="
-        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        "cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM="
-        "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
-        "nixpkgs.cachix.org-1:q91R6hxbwFvDqTSDKwDAV4T5PxqXGxswD8vhONFMeOE="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-        "doom-emacs-unstraightened.cachix.org-1:O5oOlRPnmQEvVaFyuMTmthCEooHbrg54WgSLR07tmg4="
       ]
+      ++ lib.optionals (lib.any (user: user.programs.doom-emacs.enable or false) (
+        lib.attrValues config.home-manager.users
+      )) [ "doom-emacs-unstraightened.cachix.org-1:O5oOlRPnmQEvVaFyuMTmthCEooHbrg54WgSLR07tmg4=" ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
         "nix-darwin.cachix.org-1:LxMyKzQk7Uqkc1Pfq5uhm9GSn07xkERpy+7cpwc006A="
       ]
