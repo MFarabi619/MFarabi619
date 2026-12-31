@@ -88,7 +88,6 @@
         # gptel
         magit-todos
         magit-delta
-        claude-code
       ]
       ++ [
         devdocs

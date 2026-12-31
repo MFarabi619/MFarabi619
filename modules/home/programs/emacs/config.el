@@ -82,7 +82,6 @@
 ;; (use-package! llm-tool-collection                        :config (mapc (apply-partially #'apply #'gptel-make-tool) (llm-tool-collection-get-all)))
 (use-package! fretboard             :defer t             :config (setopt fretboard-fret-count 15) (add-hook 'fretboard-mode-hook #'evil-emacs-state))
 ;; (use-package! nov-xwidget           :after (nov)         :config (add-hook! 'nov-mode-hook #'nov-xwidget-inject-all-files) (define-key nov-mode-map (kbd "o") #'nov-xwidget-view))
-(use-package! claude-code           :after (vterm)       :config (setopt claude-code-terminal-backend 'vterm) (after! monet (add-hook 'claude-code-process-environment-functions #'monet-start-server-function) (monet-mode 1)))
 ;; (use-package! kitty-graphics        :defer t             :config (setopt kitty-gfx-preferred-protocol 'kitty) :when (and  (not (display-graphic-p)) (getenv "KITTY_WINDOW_ID"))  :init (add-hook 'emacs-startup-hook #'kitty-graphics-mode))
 (use-package! fancy-compilation     :after compile       :config (setopt fancy-compilation-term "xterm-256color" fancy-compilation-quiet-prelude t fancy-compilation-quiet-prolog t fancy-compilation-override-colors nil) (fancy-compilation-mode 1))
 (after! buttercup (setq buttercup-stack-frame-style 'pretty buttercup-colors '((black . "38;5;240") (red . "38;5;203") (green . "38;5;114") (yellow . "38;5;221") (blue . "38;5;110") (magenta . "38;5;176") (cyan . "38;5;116") (white . "38;5;253"))))
@@ -241,8 +240,6 @@
 (set-popup-rule! "^\\*process-compose-log:.*\\*$" :side 'right   :quit t :slot 1 :ttl nil :vslot 0 :height 0.30 :width 0.50 :select nil :modeline nil)
 
 (defadvice!   prompt-for-buffer (&rest _)  :after '(evil-window-split evil-window-vsplit) (consult-buffer))
-
-(defvar-keymap my-claude-code-map :repeat t "M" #'claude-code-cycle-mode)
 
 (map!
   :n                                      "j" #'evil-next-visual-line
