@@ -106,7 +106,6 @@
 
 
 (package! kbd-mode       :recipe (:host github :repo "kmonad/kbd-mode")                  :pin "bb21a64e6ed1e9fb7d71319f13fc4ed0d2f05c0b")
-(package! monet          :recipe (:host github :repo "stevemolitor/monet")               :pin "ee2e35557e8ae07de842c435486f7c152f3750e0")
 ;; (package! codemetrics    :recipe (:host github :repo "emacs-vs/codemetrics")             :pin "863a9ac167ecdf20f3730fd9d308d44314fce903")
 (package! kitty-graphics :recipe (:host github :repo "cashmeredev/kitty-graphics.el")    :pin "e9f3590da727ae17fa603a53c019b04bd31e46a1")
 (package! nand2tetris    :recipe (:host github :repo "MFarabi619/nand2tetris.el" :files ("nand2tetris.el" "nand2tetris-chips.el" "nand2tetris.mjs")) :pin "849a7a73efc765541627018a9e502edc5f629947")
