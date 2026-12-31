@@ -1,5 +1,8 @@
 local repository = os.getenv("HOME") .. "/MFarabi619"
 
+-- TODO: remove once kitty 1.0 ships gpu_driver, along with the terminal fallback in wayland.lua
+terminal = "env LIBGL_ALWAYS_SOFTWARE=1 kitty"
+
 package.path = repository .. "/modules/home/programs/hyprland/?.lua;" .. package.path
 require("wayland")
 
