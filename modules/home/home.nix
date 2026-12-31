@@ -29,7 +29,11 @@
 
     sessionVariables =
       lib.mkIf
-        (pkgs.stdenv.hostPlatform.isLinux && pkgs.stdenv.isx86_64 && config.wayland.windowManager.hyprland.enable)
+        (
+          pkgs.stdenv.hostPlatform.isLinux
+          && pkgs.stdenv.hostPlatform.isx86_64
+          && config.wayland.windowManager.hyprland.enable
+        )
         {
           XDG_BACKEND = "wayland";
           NIXOS_OZONE_WL = "1";
