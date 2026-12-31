@@ -2,7 +2,7 @@ local main_modifier = "SUPER"
 local menu = "rofi -show drun"
 local editor = "nvim"
 local browser = "vivaldi"
-local terminal = "kitty"
+local terminal = terminal or "kitty"
 local file_manager = "dolphin"
 
 hl.monitor({ output = "", mode = "highres", position = "auto", scale = "1.6" })
