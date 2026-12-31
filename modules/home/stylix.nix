@@ -22,6 +22,7 @@
 
       fontconfig.enable = true;
       font-packages.enable = true;
+      kitty.variant256Colors = true;
 
       neovim = {
         enable = false;
@@ -30,11 +31,6 @@
           numberLine = true;
           signColumn = true;
         };
-      };
-
-      kitty = {
-        enable = true;
-        variant256Colors = true;
       };
     };
 
