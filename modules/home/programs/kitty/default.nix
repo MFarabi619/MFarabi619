@@ -35,9 +35,8 @@
       macos_quit_when_last_window_closed = "yes";
     };
 
-    extraConfig = lib.mkIf config.targets.genericLinux.enable ''
-      include theme.conf
-      include $HOME/MFarabi619/modules/home/programs/kitty/userprefs.conf
-    '';
+    extraConfig = lib.mkIf config.targets.genericLinux.enable (
+      lib.mkAfter "include $HOME/MFarabi619/modules/home/programs/kitty/userprefs.conf"
+    );
   };
 }
