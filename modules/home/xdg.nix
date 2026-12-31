@@ -11,7 +11,7 @@
     mimeApps.enable = true;
 
     configFile."environment.d/envvars.conf".text = ''
-      PATH="$HOME/.nix-profile/bin:$PATH"
+      PATH="$HOME/.local/bin:$HOME/.nix-profile/bin:$PATH"
     '';
 
     portal = {
