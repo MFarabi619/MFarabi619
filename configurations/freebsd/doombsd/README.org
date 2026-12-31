@@ -68,7 +68,7 @@ pkg update && pkg upgrade -y
 #+end_src
 
 #+begin_src sh
-doas pkg install bash zsh git lazygit git-delta direnv television ripgrep eza yazi fd docker-machine neovim emacs-devel
+doas pkg install bash zsh git lazygit git-delta direnv television ripgrep eza yazi fd docker-machine neovim emacs-wayland
 #+end_src
 
 #+begin_src sh
