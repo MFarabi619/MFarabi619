@@ -8,6 +8,8 @@
 {
   wayland.windowManager.hyprland = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     enable = true;
+    configType = "lua";
+    extraLuaFiles.wayland = ./wayland.lua;
     package = if config.targets.genericLinux.enable then pkgs.hyprland else null;
 
     # portalPackage =
@@ -34,149 +36,12 @@
       ];
     };
 
-    extraConfig = "
-        monitor=Virtual-1,4096x2160@165,auto,3.2
-        # windowrule = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0
-     ";
-
-    settings = {
-      # monitor = ",1920x1080@144,auto,1.6";
-      monitor = ",highres,auto,1.6";
-      xwayland.force_zero_scaling = true;
-
-      env = [
-        "XDG_CURRENT_DESKTOP,Hyprland"
-        "XDG_SESSION_TYPE,wayland"
-        "XDG_SESSION_DESKTOP,Hyprland"
-        "QT_QPA_PLATFORM,wayland;xcb"
-        "QT_QPA_PLATFORMTHEME,qt6ct"
-        "QT_WAYLAND_DISABLE_WINDOWDECORATION,1"
-        "QT_AUTO_SCREEN_SCALE_FACTOR,1"
-        "MOZ_ENABLE_WAYLAND,1"
-        "GDK_SCALE,2"
-      ];
-
-      "$mainMod" = "SUPER";
-      "$editor" = "nvim";
-      "$file" = "dolphin";
-      "$term" = "kitty";
-      "$browser" = "vivaldi";
-      "$menu" = "rofi -show drun";
-
-      exec-once = [
-        "$term --hold fastfetch"
-        "vivaldi"
-        # "emacs -nw"
-      ];
-
-      bind = [
-        # Apps
-        "$mainMod, T, exec, $term"
-        "$mainMod, E, exec, $file"
-        "$mainMod, C, exec, $editor"
-        "$mainMod, F, exec, $browser"
-
-        # Switch workspaces to a relative workspace
-        "$mainMod, L, workspace, r+1"
-        "$mainMod, H, workspace, r-1"
-
-        # Window/Session
-        "$mainMod, W, togglefloating" # toggle focus/float
-        "$mainMod, G, togglegroup" # toggle focus/group
-        "Alt, Return, fullscreen" # toggle focus/fullscreen
-        "Ctrl+Alt, W, exec, killall waybar || waybar"
-        "$mainMod, Q, killactive,"
-
-        # Move focused window around the current workspace
-        "$mainMod+Shift+Ctrl, H, movewindow, l"
-        "$mainMod+Shift+Ctrl, L, movewindow, r"
-        "$mainMod+Shift+Ctrl, K, movewindow, u"
-        "$mainMod+Shift+Ctrl, J, movewindow, d"
-
-        # Move focused window to relative workspace
-        "$mainMod+Alt, L, movetoworkspace, r+1"
-        "$mainMod+Alt, H, movetoworkspace, r-1"
-
-        # Move/Change window focus
-        "$mainMod, Left, movefocus, l"
-        "$mainMod, Right, movefocus, r"
-        "$mainMod, Up, movefocus, u"
-        "$mainMod, Down, movefocus, d"
-
-        "Alt,      Tab,cyclenext"
-        "Alt,      Tab,bringactivetotop"
-
-        # "$mainMod, Tab,cyclenext"
-        # "$mainMod, Tab,bringactivetotop"
-
-        ",XF86MonBrightnessDown,exec,brightnessctl set 5%-"
-        ",XF86MonBrightnessUp,exec,brightnessctl set +5%"
-
-        # Show keybind hints
-        "$mainMod, code:61, exec, pkill -x rofi || rofi -show keys"
-
-        # Rofi menus
-        "$mainMod, A, exec, pkill -x rofi || $menu" # launch application launcher
-        "$mainMod, R, exec, pkill -x rofi || rofi -show run" # launch program launcher
-      ]
-      ++ (
-        # Switch workspaces
-        builtins.concatLists (
-          builtins.genList (
-            i:
-            let
-              ws = i + 1;
-            in
-            [
-              "$mainMod, code:1${toString i}, workspace, ${toString ws}"
-              "$mainMod SHIFT, code:1${toString i}, movetoworkspace, ${toString ws}"
-            ]
-          ) 9
-        )
-      );
-
-      bindm = [
-        # Move/resize windows with mainMod + LMB/RMB and dragging
-        "$mainMod, mouse:272, movewindow"
-        "$mainMod, mouse:273, resizewindow"
-        "$mainMod, Z, movewindow"
-        "$mainMod, X, resizewindow"
-      ];
-
-      animations = {
-        enabled = false;
-      };
-
-      decoration = {
-        rounding = 2;
-        rounding_power = 2;
-
-        active_opacity = 1;
-        inactive_opacity = 0.95;
-
-        shadow = {
-          enabled = true;
-          range = 4;
-          render_power = 3;
-          # color = "rgba(1a1a1aee)";
-        };
-
-        blur = {
-          enabled = true;
-          size = 4;
-          passes = 3;
-          xray = false;
-          vibrancy = 0.1696;
-          ignore_opacity = true;
-          new_optimizations = true;
-        };
-      };
-
+    settings.config = {
+      animations.enabled = false;
+      render.direct_scanout = 0;
       dwindle.preserve_split = true;
-
-      master = {
-        new_status = "master";
-      };
+      master.new_status = "master";
+      xwayland.force_zero_scaling = true;
 
       general = {
         gaps_in = 0;
@@ -187,15 +52,34 @@
         resize_on_border = true;
       };
 
-      input = {
-        kb_layout = "us";
-        kb_options = "ctrl:nocaps";
+      decoration = {
+        rounding = 2;
+        rounding_power = 2;
+        active_opacity = 1;
+        inactive_opacity = 0.95;
 
-        touchpad = {
-          natural_scroll = true;
+        shadow = {
+          enabled = true;
+          range = 4;
+          render_power = 3;
         };
 
+        blur = {
+          size = 4;
+          passes = 3;
+          xray = false;
+          enabled = true;
+          vibrancy = 0.1696;
+          ignore_opacity = true;
+          new_optimizations = true;
+        };
+      };
+
+      input = {
+        kb_layout = "us";
         follow_mouse = 1;
+        kb_options = "ctrl:nocaps";
+        touchpad.natural_scroll = true;
       };
 
       misc = {
@@ -204,10 +88,6 @@
         force_default_wallpaper = 0;
         disable_hyprland_logo = true;
         disable_splash_rendering = true;
-      };
-
-      render = {
-        direct_scanout = 0;
       };
     };
   };
