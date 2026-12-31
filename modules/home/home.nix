@@ -46,9 +46,10 @@
         # "/home/mfarabi/.zvm/bin"
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-        "/usr/local/bin"
-        "/etc/profiles/per-user/$USER/bin"
-        "/nix/var/nix/profiles/system/sw/bin"
+        # For macOS, $PATH must contain these.
+        "/usr/local/bin" # Some macOS GUI programs install here
+        "/etc/profiles/per-user/$USER/bin" # To access home-manager binaries
+        "/nix/var/nix/profiles/system/sw/bin" # To access nix-darwin binaries
       ];
   };
 }
