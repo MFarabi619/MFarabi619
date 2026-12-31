@@ -42,9 +42,7 @@
         };
 
     sessionPath =
-      lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-        # "/home/mfarabi/.zvm/bin"
-      ]
+      lib.optionals pkgs.stdenv.hostPlatform.isLinux [ "$HOME/.local/bin" ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
         # For macOS, $PATH must contain these.
         "/usr/local/bin" # Some macOS GUI programs install here
