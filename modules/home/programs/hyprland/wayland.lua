@@ -7,6 +7,7 @@ local file_manager = "dolphin"
 
 hl.monitor({ output = "", mode = "highres", position = "auto", scale = "1.6" })
 hl.monitor({ output = "Virtual-1", mode = "4096x2160@165", position = "auto", scale = "3.2" })
+hl.monitor({ output = "desc:HP Inc. HP 24x 1CR0020NHD", mode = "1920x1080@143.85", position = "auto", scale = "1.6" })
 
 hl.env("GDK_SCALE", "2")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
