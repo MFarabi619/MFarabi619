@@ -1,5 +1,11 @@
 {
+  lib,
+  pkgs,
+  config,
+  ...
+}:
+{
   programs.discord = {
-    enable = true;
+    enable = lib.meta.availableOn pkgs.stdenv.hostPlatform config.programs.discord.package;
   };
 }
