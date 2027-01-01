@@ -1,10 +1,6 @@
 {
-  config,
-  ...
-}:
-{
   services.cachix-watch-store = {
-    enable = true;
+    enable = false;
     verbose = true;
     cacheName = "mfarabi";
     # compressionLevel = 0;
