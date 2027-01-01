@@ -11,9 +11,8 @@
 
     settings = {
       general = {
-        lock_cmd = "hyde-shell lockscreen.sh";
         before_sleep_cmd = "loginctl lock-session";
-        unlock_cmd = "sh -c 'sleep 3 && pkill -9 $(hyde-shell lockscreen --get)'";
+        lock_cmd = lib.mkDefault "pidof hyprlock || hyprlock";
       };
 
       listener = [

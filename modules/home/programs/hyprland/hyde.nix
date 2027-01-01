@@ -31,6 +31,11 @@
     xresources.enable = false;
   };
 
+  services.hypridle.settings.general = {
+    lock_cmd = "hyde-shell lockscreen.sh";
+    unlock_cmd = "sh -c 'sleep 3 && pkill -9 $(hyde-shell lockscreen --get)'";
+  };
+
   wayland.windowManager.hyprland = {
     enable = true;
     package = null;
