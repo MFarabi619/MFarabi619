@@ -20,7 +20,6 @@
 | mfarabi | rpi          | [[https://www.raspberrypi.com/products/raspberry-pi-3-model-b/][Raspberry Pi 3B]]         |                   |                      | N/A                      | N/A                 |                                   |                                       |               |                |           |           |                     |           |           |                    |             |
 | mfarabi | dlink        | [[https://www.amazon.ca/D-Link-DIR-1750-High-Power-Assistant-Enhanced/dp/B07X3BBWY9][D-LINK DIR 1750]]         |                   |                      | N/A                      | N/A                 | TBD                               |                                       |               |                |           |           |                     |           |           |                    |             |
 |         |              | [[https://www.asus.com/ca-en/networking-iot-servers/wifi-routers/asus-gaming-routers/rt-be88u/][ASUS RT-BE-88U]]          | [[https://www.asuswrt-merlin.net][ASUSWRT-MERLIN]]    | linux-4.19.294       | N/A                      | N/A                 |                                   |                                       |               |                |           |           |                     |           |           |                    |             |
-|         |              |                         |                   |                      |                          |                     |                                   |                                       |               |                |           |           |                     |           |           |                    |             |
 
 * Flash OS Image
 
@@ -274,6 +273,65 @@ See =hosts/doombsd/README.org=
     #+begin_src bash
     hyde-shell reload
     #+end_src
+
+*** [[https://mac.getutm.app][UTM]]
+
+1. Build installer ISO
+#+begin_src bash
+nix build .#nixosConfigurations.nixos-utm-installer.config.system.build.isoImage
+#+end_src
+
+2. Create VM on UTM via AppleScript
+#+begin_src bash
+osascript - "$(realpath result/iso/*.iso)" <<'EOF'
+on run {isoPath}
+  set isoFile to POSIX file isoPath
+  tell application "UTM"
+    make new virtual machine with properties {backend:qemu, configuration:{¬
+      name:"nixos-utm", icon:"nixos", architecture:"aarch64", memory:32768, cpu cores:10, ¬
+      drives:{{guest size:262144}, {removable:true, source:isoFile}}, ¬
+      network interfaces:{{mode:bridged, host interface:"en0"}}, ¬
+      displays:{{hardware:"virtio-gpu-gl-pci"}}}}
+  end tell
+end run
+EOF
+#+end_src
+
+3. Start VM
+#+begin_src bash
+utmctl start nixos-utm
+#+end_src
+
+4. Install via disko
+#+begin_src bash
+nix run --inputs-from . nixpkgs#nixos-anywhere -- \
+  --flake .#nixos-utm \
+  --target-host "root@$(utmctl ip-address nixos-utm | head -1)" \
+  --build-on local \
+  --no-use-machine-substituters
+#+end_src
+
+5. Join VPN (Tailscale)
+#+begin_src bash
+ssh -t -o StrictHostKeyChecking=accept-new \
+  "mfarabi@$(utmctl ip-address nixos-utm | head -1)" \
+  sudo tailscale up --ssh --accept-routes
+#+end_src
+
+6. Deploy changes
+#+begin_src bash
+nix run .#activate nixos-utm
+#+end_src
+
+7. Import GPG keys
+#+begin_src bash
+gpg --export-secret-keys --armor 306B94DA2CE6198A | ssh mfarabi@nixos-utm 'cat > ~/key.asc'
+ssh -t mfarabi@nixos-utm 'gpg --pinentry-mode loopback --import ~/key.asc && rm ~/key.asc'
+#+end_src
+
+#+begin_src bash
+echo ok | gpg --encrypt --recipient 306B94DA2CE6198A | gpg --decrypt
+#+end_src
 
 *** Proxmox setup (WIP)
 
