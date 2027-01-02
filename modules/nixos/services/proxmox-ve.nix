@@ -26,7 +26,7 @@
     })
   ];
 
-  networking = {
+  networking = lib.mkIf config.services.proxmox-ve.enable {
     bridges.vmbr0.interfaces = [ "enp191s0" ];
     interfaces.vmbr0.useDHCP = lib.mkDefault true;
   };
