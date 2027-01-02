@@ -1,1 +1,0 @@
-SUBSYSTEM=="tty", ENV{ID_VENDOR}=="u-blox_AG_-_www.u-blox.com", ENV{ID_MODEL}=="u-blox_GNSS_receiver", SYMLINK+="robot/gnss"

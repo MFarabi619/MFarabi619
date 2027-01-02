@@ -1,4 +1,0 @@
-arg: [/dev/ttyAMA0]
-command: test -e /dev/ttyAMA0 && echo present || echo absent
-output: [present]
-fact: true

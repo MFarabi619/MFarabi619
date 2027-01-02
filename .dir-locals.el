@@ -23,10 +23,6 @@
             ("󱄅 nix : om health"                   :command "om health"                                     :process-compose (:disabled t)        :annotation "       nix ")
             ;; ======================================|========|===============================================|=========|===========================|===========|============ ;;
             ;; ======================================|========|===============================================|=========|===========================|===========|============ ;;
-            (" pixi  :󱓞 deploy:jiro"             :command "pixi r -m apps/robot deploy jiro"                                                    :annotation "       nix ")
-            (" pixi  :󱓞 deploy:taro"             :command "pixi r -m apps/robot deploy taro"              :process-compose (:disabled t)        :annotation "       nix ")
-            ;; ======================================|========|===============================================|=========|===========================|===========|============ ;;
-            ;; ======================================|========|===============================================|=========|===========================|===========|============ ;;
             ("󱄅 microvisor  : arch:upgrade"      :command "sudo pacman -Syu                 "                                                   :annotation "    pacman ")
             ("󱄅 microvisor  : debian:upgrade"    :command "sudo apt update && sudo apt upgrade -y"                                              :annotation "       apt ")
             ("󱄅 microvisor  : openbsd:upgrade"   :command "doas pkg_add -u                  "                                                   :annotation "   pkg_add ")

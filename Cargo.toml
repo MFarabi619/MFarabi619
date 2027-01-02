@@ -1,28 +1,21 @@
 [workspace]
 resolver = "3"
-default-members = ["apps/robot"]
+default-members = ["apps/tui"]
 members = [
-  "apps/tui",
-  "apps/web",
-  "apps/robot",
-  "apps/server",
-  "apps/readme",
-  "apps/firmware",
-  "apps/ceratina",
-  "libs/lazyzephyr",
-  "apps/lazyzephyr",
-  "libs/lazyros",
-  "apps/server/migration",
-  "libs/zephyr-lib-sqlite",
-  "libs/zephyr-ztest-fancy",
-  "libs/zephyr-lib-oh-my-zephyr",
-  "libs/zephyr-lib-sqlite/samples/rust",
-  "apps/robot/drivers",
-  "apps/robot/control",
-  "apps/robot/simulation",
-  "apps/robot/perception",
-  "apps/robot/navigation",
-  "apps/robot/mech",
+    "apps/tui",
+    "apps/web",
+    "apps/server",
+    "apps/readme",
+    "apps/firmware",
+    "apps/ceratina",
+    "libs/lazyzephyr",
+    "apps/lazyzephyr",
+    "libs/lazyros",
+    "apps/server/migration",
+    "libs/zephyr-lib-sqlite",
+    "libs/zephyr-ztest-fancy",
+    "libs/zephyr-lib-oh-my-zephyr",
+    "libs/zephyr-lib-sqlite/samples/rust",
 ]
 
 [workspace.dependencies]
