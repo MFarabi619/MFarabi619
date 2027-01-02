@@ -10,6 +10,8 @@ if not hyde then
   dofile(entry)
 end
 
+require("binds")
+
 local main_modifier = hyde.config.modifiers.main
 
 local function toggle_fullscreen()
@@ -40,21 +42,8 @@ local function focus_next_window()
   hl.dispatch(hl.dsp.window.bring_to_top())
 end
 
-hl.bind(main_modifier .. " + H", hl.dsp.focus({ workspace = "r-1" }), {
-  description = "[Workspaces|Navigation|Relative workspace] previous workspace",
-})
-hl.bind(main_modifier .. " + L", hl.dsp.focus({ workspace = "r+1" }), {
-  description = "[Workspaces|Navigation|Relative workspace] next workspace",
-})
 hl.bind(main_modifier .. " + 5", hl.dsp.focus({ workspace = 5, on_current_monitor = true }), {
   description = "[Workspaces|Navigation] navigate to workspace 5 on the current monitor",
-})
-
-hl.bind(main_modifier .. " + ALT + H", hl.dsp.window.move({ workspace = "r-1" }), {
-  description = "[Workspaces|Move window to workspace|Relative workspace] move focused window to previous workspace",
-})
-hl.bind(main_modifier .. " + ALT + L", hl.dsp.window.move({ workspace = "r+1" }), {
-  description = "[Workspaces|Move window to workspace|Relative workspace] move focused window to next workspace",
 })
 
 hl.bind(main_modifier .. " + CONTROL + SHIFT + H", move_window("l"), {

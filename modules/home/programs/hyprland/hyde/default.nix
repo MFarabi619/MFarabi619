@@ -4,7 +4,7 @@
   ...
 }:
 {
-  imports = [ ./hypridle.nix ];
+  imports = [ ../hypridle.nix ];
 
   # HyDE's wallbash kitty.sh adds this include when missing and runs `sed -i` on kitty.conf every time it runs, which replaces the link with a plain file.
   programs.kitty.extraConfig = lib.mkBefore "include hyde.conf";
@@ -13,7 +13,7 @@
   # Shells outside Hyprland (SSH, TTY) only get HyDE's PATH and variables from its env.zsh, and HyDE's restore overwrites both .zshenv files on every update.
   programs.zsh = {
     envExtra = "source ${config.xdg.configHome}/zsh/conf.d/hyde/env.zsh";
-    initContent = "source ${config.xdg.configHome}/zsh/completions/hydectl.zsh";
+    initContent = "[[ -r ${config.xdg.configHome}/zsh/completions/hydectl.zsh ]] && source ${config.xdg.configHome}/zsh/completions/hydectl.zsh";
   };
 
   home.file = lib.mkIf config.programs.zsh.enable {
@@ -23,9 +23,11 @@
 
   # HyDE themes GTK, Hyprland, kitty, Qt/KDE and X resources itself; Stylix's KDE target also hides /etc/xdg by setting XDG_CONFIG_DIRS on non-NixOS.
   stylix.targets = {
+    qt.enable = false;
     gtk.enable = false;
     kde.enable = false;
     sxiv.enable = false;
+    gnome.enable = false;
     kitty.enable = false;
     hyprland.enable = false;
     xresources.enable = false;
@@ -41,7 +43,15 @@
     package = null;
     configType = "lua";
     systemd.enable = false;
-    extraLuaFiles.hyde = ./hyde.lua;
     portalPackage = lib.mkIf config.targets.genericLinux.enable null;
+
+    extraLuaFiles = {
+      hyde = ./hyde.lua;
+
+      binds = {
+        autoLoad = false;
+        content = ../binds.lua;
+      };
+    };
   };
 }

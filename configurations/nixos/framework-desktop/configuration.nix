@@ -3,12 +3,16 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
 {
+  flake,
   config,
   ...
 }:
 {
 
   imports = [ ./hardware-configuration.nix ];
+  home-manager.users.mfarabi.imports = [
+    (flake.inputs.self.homeModules.programs + "/hyprland")
+  ];
 
   system.stateVersion = "25.05";
   nixpkgs.config.allowUnfree = true;

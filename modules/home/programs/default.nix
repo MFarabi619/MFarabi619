@@ -3,6 +3,7 @@
     with builtins;
     let
       exclude = [
+        "hyprland"
         "default.nix"
         "surfingkeys"
       ];

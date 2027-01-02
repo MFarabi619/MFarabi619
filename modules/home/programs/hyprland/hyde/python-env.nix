@@ -3,7 +3,7 @@
   symlinkJoin,
 }:
 symlinkJoin {
-  name = "hyde-python-venv";
+  name = "python-env";
   paths = [
     (python3.withPackages (
       packages: with packages; [

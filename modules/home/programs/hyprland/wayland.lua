@@ -6,7 +6,6 @@ local terminal = terminal or "kitty"
 local file_manager = "dolphin"
 
 hl.monitor({ output = "", mode = "highres", position = "auto", scale = "1.6" })
-hl.monitor({ output = "Virtual-1", mode = "4096x2160@165", position = "auto", scale = "3.2" })
 hl.monitor({ output = "desc:HP Inc. HP 24x 1CR0020NHD", mode = "1920x1080@143.85", position = "auto", scale = "1.6" })
 
 hl.env("GDK_SCALE", "2")
@@ -24,13 +23,12 @@ hl.on("hyprland.start", function()
   hl.exec_cmd(browser)
 end)
 
+require("binds")
+
 hl.bind(main_modifier .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(main_modifier .. " + C", hl.dsp.exec_cmd(editor))
 hl.bind(main_modifier .. " + F", hl.dsp.exec_cmd(browser))
 hl.bind(main_modifier .. " + E", hl.dsp.exec_cmd(file_manager))
-
-hl.bind(main_modifier .. " + L", hl.dsp.focus({ workspace = "r+1" }))
-hl.bind(main_modifier .. " + H", hl.dsp.focus({ workspace = "r-1" }))
 
 hl.bind(main_modifier .. " + Q", hl.dsp.window.close())
 hl.bind(main_modifier .. " + G", hl.dsp.group.toggle())
@@ -42,9 +40,6 @@ hl.bind(main_modifier .. " + CONTROL + SHIFT + K", hl.dsp.window.move({ directio
 hl.bind(main_modifier .. " + CONTROL + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 hl.bind(main_modifier .. " + CONTROL + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
 hl.bind(main_modifier .. " + CONTROL + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
-
-hl.bind(main_modifier .. " + ALT + L", hl.dsp.window.move({ workspace = "r+1" }))
-hl.bind(main_modifier .. " + ALT + H", hl.dsp.window.move({ workspace = "r-1" }))
 
 hl.bind(main_modifier .. " + Up", hl.dsp.focus({ direction = "up" }))
 hl.bind(main_modifier .. " + Down", hl.dsp.focus({ direction = "down" }))

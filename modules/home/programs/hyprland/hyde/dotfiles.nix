@@ -32,14 +32,14 @@ let
     buildInputs = [
       pkgs.bash
       lua-environment
-      (pkgs.callPackage ./hyde-python-venv.nix { })
+      (pkgs.callPackage ./python-env.nix { })
     ];
 
     patches = [
-      ./hyde-keep-user-themes-dir-on-nixos.patch
-      ./hyde-match-nix-wrapped-kitty-and-waybar.patch
-      ./hyde-skip-managing-read-only-environments.patch
-      ./hyde-detect-lua-behind-nix-wrapped-hyprland.patch
+      ./patches/keep-user-themes-dir-on-nixos.patch
+      ./patches/match-nix-wrapped-kitty-and-waybar.patch
+      ./patches/skip-managing-read-only-environments.patch
+      ./patches/detect-lua-behind-nix-wrapped-hyprland.patch
     ];
 
     installPhase = ''
@@ -56,19 +56,7 @@ let
   rsync = "${lib.getExe pkgs.rsync} --recursive --links --chmod=u+w";
 in
 {
-  imports = [ ./hyde.nix ];
-
-  disabledModules = [
-    ./systemd.nix
-    ./wayland.nix
-    ../waybar.nix
-    ../../services/awww.nix
-  ];
-
-  stylix.targets = {
-    qt.enable = false;
-    gnome.enable = false;
-  };
+  imports = [ ./default.nix ];
 
   wayland.windowManager.hyprland.extraLuaFiles.hypridle = ''hyde.config.start.idle_daemon = ""'';
 
@@ -130,7 +118,7 @@ in
       })
     // {
       ".local/state/hyde/lua_env".source = lua-environment;
-      ".local/state/hyde/python_env".source = pkgs.callPackage ./hyde-python-venv.nix { };
+      ".local/state/hyde/python_env".source = pkgs.callPackage ./python-env.nix { };
     };
 
   home.activation.hydeDotfiles = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
@@ -151,7 +139,6 @@ in
         ".config/kitty/hyde.conf"
         ".config/zsh/conf.d/hyde"
         ".config/kitty/theme.conf"
-        ".config/zsh/completions/hydectl.zsh"
       ]
     } "$HOME/"
     run ${rsync} --ignore-existing --relative ${

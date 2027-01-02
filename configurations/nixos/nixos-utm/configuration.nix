@@ -23,7 +23,7 @@
   nixos-unified.sshTarget = config.networking.hostName;
 
   home-manager.users.mfarabi = {
-    imports = [ (flake.inputs.self.homeModules.programs + "/hyprland/hyde-dotfiles.nix") ];
+    imports = [ (flake.inputs.self.homeModules.programs + "/hyprland/hyde/dotfiles.nix") ];
 
     wayland.windowManager.hyprland.extraLuaFiles.monitors =
       ''hl.monitor({ output = "Virtual-1", mode = "3456x2160@165", position = "auto", scale = "2.7" })'';

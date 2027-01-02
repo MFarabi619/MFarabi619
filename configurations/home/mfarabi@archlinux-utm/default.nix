@@ -41,7 +41,7 @@ in
     ]
     ++ map (p: programs + "/${p}") [
       "emacs"
-      "hyprland/hyde.nix"
+      "hyprland/hyde"
       "neovim"
       "zsh"
 
