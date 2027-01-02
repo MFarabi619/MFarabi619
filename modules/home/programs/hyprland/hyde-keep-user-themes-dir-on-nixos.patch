@@ -1,0 +1,12 @@
+--- a/Configs/.local/lib/hyde/theme.switch.sh
++++ b/Configs/.local/lib/hyde/theme.switch.sh
+@@ -146,9 +146,6 @@
+ if ! dconf write /org/gnome/desktop/interface/icon-theme "'$ICON_THEME'"; then
+     print_log -sec "theme" -warn "dconf" "failed to set icon theme"
+ fi
+-if [ -d /run/current-system/sw/share/themes ]; then
+-    export themesDir=/run/current-system/sw/share/themes
+-fi
+ if [ ! -d "$themesDir/$GTK_THEME" ] && [ -d "$HOME/.themes/$GTK_THEME" ]; then
+     cp -rns "$HOME/.themes/$GTK_THEME" "$themesDir/$GTK_THEME"
+ fi

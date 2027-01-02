@@ -1,0 +1,16 @@
+--- a/Configs/.local/share/wallbash/scripts/kitty.sh
++++ b/Configs/.local/share/wallbash/scripts/kitty.sh
+@@ -14,4 +14,4 @@
+ fi
+ 
+ # Refresh kitty terminal
+-killall -SIGUSR1 kitty
++pkill -USR1 -x '\.?kitty(-wrapped)?'
+--- a/Configs/.local/share/wallbash/theme/waybar.dcol
++++ b/Configs/.local/share/wallbash/theme/waybar.dcol
+@@ -1,4 +1,4 @@
+-$HOME/.config/waybar/theme.css|pgrep -x waybar > /dev/null 2>&1 && hyde-shell waybar --update
++$HOME/.config/waybar/theme.css|pgrep -x '\.?waybar(-wrapped)?' > /dev/null 2>&1 && hyde-shell waybar --update
+ @define-color bar-bg <wallbash_pry1_rgba(0.01)>;
+ @define-color main-bg <wallbash_pry1_rgba(0.8)>;
+ @define-color main-fg <wallbash_1xa8_rgba(0.8)>;

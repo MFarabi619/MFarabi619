@@ -1,0 +1,26 @@
+--- a/Configs/.local/lib/hyde/pyutils/lua_env.py
++++ b/Configs/.local/lib/hyde/pyutils/lua_env.py
+@@ -317,6 +317,9 @@
+     luarocks_p.add_argument("args", nargs=argparse.REMAINDER, metavar="args")
+     subparsers.add_parser("help", help="Show this help message")
+     args = parser.parse_args()
++    if args.command not in (None, "help") and os.path.isdir(LUA_ENV_DIR) and not os.access(LUA_ENV_DIR, os.W_OK):
++        print(f"{LUA_ENV_DIR} is read-only; its rocks are managed outside HyDE")
++        return
+     if args.command == "create":
+         create_env()
+     elif args.command == "destroy":
+--- a/Configs/.local/lib/hyde/pyutils/python_env.py
++++ b/Configs/.local/lib/hyde/pyutils/python_env.py
+@@ -449,6 +449,11 @@
+ 
+     args = parser.parse_args(argv)
+ 
++    venv_path = get_venv_path()
++    if args.command in COMMANDS and os.path.isdir(venv_path) and not os.access(venv_path, os.W_OK):
++        print(f"{venv_path} is read-only; its packages are managed outside HyDE")
++        return
++
+     if args.command in COMMANDS:
+         COMMANDS[args.command](args)
+     else:

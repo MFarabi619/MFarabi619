@@ -1,0 +1,11 @@
+--- a/Configs/.local/lib/hyde/shell/activate
++++ b/Configs/.local/lib/hyde/shell/activate
+@@ -77,6 +77,8 @@
+     hyde_has readelf || return 0
+ 
+     _hyprbin=$(find_hyprland_bin) || return 1
++    _hyprbin=$(readlink -f "$_hyprbin")
++    [ -f "${_hyprbin%/*}/.${_hyprbin##*/}-wrapped" ] && _hyprbin="${_hyprbin%/*}/.${_hyprbin##*/}-wrapped"
+ 
+     case "$(readelf -d "$_hyprbin" 2>/dev/null)" in
+     *NEEDED*lua*)
