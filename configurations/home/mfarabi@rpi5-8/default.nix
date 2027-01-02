@@ -36,7 +36,6 @@ in
       "ollama.nix"
       "gpg-agent.nix"
       "ssh-agent.nix"
-      "home-manager.nix"
     ]
     ++ map (p: programs + "/${p}") [
       "emacs"

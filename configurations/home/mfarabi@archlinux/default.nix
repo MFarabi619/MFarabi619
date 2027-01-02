@@ -92,7 +92,6 @@ in
       "ollama.nix"
       "gpg-agent.nix"
       "ssh-agent.nix"
-      "home-manager.nix"
       "activitywatch.nix"
       "jellyfin-mpv-shim.nix"
     ]
