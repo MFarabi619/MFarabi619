@@ -95,6 +95,7 @@
       "etcher"
       "freecad"
       "vivaldi"
+      "openrocket"
       "claude-code"
       "bambu-studio"
       "tailscale-app"
