@@ -1,6 +1,6 @@
 {
   services.zenohd = {
-    enable = true;
+    enable = false;
     settings = {
       metadata.name = "framework-desktop";
       adminspace.enabled = true;
