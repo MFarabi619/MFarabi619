@@ -20,4 +20,5 @@
   nixos-unified.sshTarget = config.networking.hostName;
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+  home-manager.users.mfarabi.services.colima.enable = true;
 }

@@ -1,5 +1,10 @@
 {
+  lib,
+  pkgs,
+  ...
+}:
+{
   services.colima = {
-    enable = true;
+    enable = lib.mkDefault pkgs.stdenv.hostPlatform.isDarwin;
   };
 }
