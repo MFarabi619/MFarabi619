@@ -3,16 +3,12 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
 {
-  lib,
-  pkgs,
   config,
   ...
 }:
 {
 
-  imports = [
-    ./hardware-configuration.nix
-  ];
+  imports = [ ./hardware-configuration.nix ];
 
   system.stateVersion = "25.05";
   nixpkgs.config.allowUnfree = true;
@@ -20,5 +16,4 @@
   nixos-unified.sshTarget = config.networking.hostName;
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
-  home-manager.users.mfarabi.services.colima.enable = true;
 }

@@ -2,11 +2,12 @@
   lib,
   pkgs,
   config,
+  osConfig,
   ...
 }:
 {
   services.colima = {
-    enable = lib.mkDefault pkgs.stdenv.hostPlatform.isDarwin;
+    enable = pkgs.stdenv.hostPlatform.isDarwin || osConfig.networking.hostName == "framework-desktop";
   };
 
   systemd.user.tmpfiles.rules = lib.mkIf (
