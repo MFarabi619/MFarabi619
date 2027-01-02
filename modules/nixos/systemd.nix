@@ -4,8 +4,8 @@
 }:
 {
   systemd.user.services.polkit-gnome-authentication-agent-1 = {
-      wants = [ "graphical-session.target" ];
       after = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
       wantedBy = [ "graphical-session.target" ];
       description = "polkit-gnome-authentication-agent-1";
       serviceConfig = {
