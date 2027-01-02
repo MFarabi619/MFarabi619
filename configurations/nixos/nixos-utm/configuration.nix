@@ -28,6 +28,7 @@
     wayland.windowManager.hyprland.extraLuaFiles.monitors =
       ''hl.monitor({ output = "Virtual-1", mode = "3456x2160@165", position = "auto", scale = "2.7" })'';
 
+    # FIXME: UTM's GPU only offers OpenGL 3.0 and kitty needs 3.1, hit on Jan 1, 2027 6:23pm
     programs.kitty.package = pkgs.symlinkJoin {
       paths = [ pkgs.kitty ];
       meta.mainProgram = pkgs.kitty.meta.mainProgram;
