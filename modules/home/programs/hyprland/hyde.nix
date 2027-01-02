@@ -40,8 +40,8 @@
     enable = true;
     package = null;
     configType = "lua";
-    portalPackage = null;
     systemd.enable = false;
     extraLuaFiles.hyde = ./hyde.lua;
+    portalPackage = lib.mkIf config.targets.genericLinux.enable null;
   };
 }
