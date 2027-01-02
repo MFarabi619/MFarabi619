@@ -291,7 +291,7 @@ on run {isoPath}
       name:"nixos-utm", icon:"nixos", architecture:"aarch64", memory:32768, cpu cores:10, ¬
       drives:{{guest size:262144}, {removable:true, source:isoFile}}, ¬
       network interfaces:{{mode:bridged, host interface:"en0"}}, ¬
-      displays:{{hardware:"virtio-gpu-gl-pci"}}}}
+      displays:{{hardware:"virtio-gpu-gl-pci", native resolution:true}}}}
   end tell
 end run
 EOF
