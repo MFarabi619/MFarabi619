@@ -1,7 +1,10 @@
 {
+  lib,
+  pkgs,
   config,
   ...
 }:
 {
-  programs.hyprlock.enable = config.programs.hyprland.enable;
+  environment.systemPackages = lib.mkIf config.programs.hyprland.enable [ pkgs.hyprlock ];
+  security.pam.services.hyprlock = lib.mkIf config.programs.hyprland.enable { };
 }

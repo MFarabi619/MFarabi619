@@ -47,6 +47,7 @@
 
     extraLuaFiles = {
       hyde = ./hyde.lua;
+      hypridle = ''hyde.config.start.idle_daemon = ""'';
 
       binds = {
         autoLoad = false;

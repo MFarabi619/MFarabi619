@@ -7,7 +7,6 @@
 {
   services.hypridle = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     enable = config.wayland.windowManager.hyprland.enable;
-    package = null;
 
     settings = {
       general = {

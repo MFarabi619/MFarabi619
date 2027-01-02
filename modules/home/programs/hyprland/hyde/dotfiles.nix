@@ -58,8 +58,6 @@ in
 {
   imports = [ ./default.nix ];
 
-  wayland.windowManager.hyprland.extraLuaFiles.hypridle = ''hyde.config.start.idle_daemon = ""'';
-
   qt = {
     enable = true;
     style.name = "kvantum";
